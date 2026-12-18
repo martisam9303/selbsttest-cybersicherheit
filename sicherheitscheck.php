@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Selbsttest Cybersicherheit
  * Description: Selbsttest «Wie sicher sind deine Daten?» mit Ampel, anonymer Statistik, Bericht per E-Mail und interner Auswertung. Einbinden mit dem Shortcode [sicherheitscheck].
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: Sam Marti
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SC_VERSION', '1.1.0' );
+define( 'SC_VERSION', '1.1.1' );
 define( 'SC_GITHUB', 'https://github.com/martisam9303/selbsttest-cybersicherheit/' );
 define( 'SC_FILE', __FILE__ );
 define( 'SC_DIR', plugin_dir_path( __FILE__ ) );
@@ -30,7 +30,7 @@ require_once SC_DIR . 'includes/texte-editor.php';
 if ( is_admin() || wp_doing_cron() ) {
 	require_once SC_DIR . 'vendor/plugin-update-checker/plugin-update-checker.php';
 	$sc_updates = \YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker( SC_GITHUB, __FILE__, 'sicherheitscheck' );
-	$sc_updates->getVcsApi()->enableReleaseAssets();
+	$sc_updates->setBranch( 'main' ); // neue Versionen: Versionsnummer oben in dieser Datei erhöhen und als Tag (z. B. v1.2.0) hochladen
 }
 
 /* ---------------------------------------------------------------

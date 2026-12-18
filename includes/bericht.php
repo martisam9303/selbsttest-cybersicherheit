@@ -46,7 +46,10 @@ function sc_bericht_daten( $areas, $listen ) {
 	return array(
 		'liste'    => $liste,
 		'gruen'    => $gruen,
-		'gut'      => $gruen ?: array_slice( $liste, 0, 1, true ),
+		// Was wirklich gut läuft: grüne Bereiche, sonst die oberen gelben (ab 55 Punkten)
+		'gut'      => $gruen ?: array_filter( $liste, function ( $b ) {
+			return $b['p'] >= 55;
+		} ),
 		'schritte' => array_slice( $schritte, 0, 3, true ),
 	);
 }
@@ -56,8 +59,7 @@ function sc_gruen_satz( $m, $b ) {
 	if ( $b['gruen'] ) {
 		return sc_ersetzen( $m['gruenAnteil'] ?? '', array( 'g' => count( $b['gruen'] ), 'n' => count( $b['liste'] ) ) );
 	}
-	$erster = reset( $b['liste'] );
-	return $erster ? sc_ersetzen( $m['gruenKeiner'] ?? '', array( 'bereich' => $erster['name'] ) ) : '';
+	return (string) ( $m['gruenKeiner'] ?? '' );
 }
 
 function sc_ersetzen( $s, $map ) {
@@ -95,6 +97,7 @@ function sc_bericht_seite( $token ) {
 <section class="wrap" style="padding:clamp(24px,5vw,56px) 0">
 	<div class="b-kopf">
 		<div>
+			<?php if ( $e['logo_url'] ) : ?><img class="b-logo" src="<?php echo esc_url( $e['logo_url'] ); ?>" alt=""><?php endif; ?>
 			<span class="tag"><?php echo esc_html( $t['berichtTag'] ?? '' ); ?></span>
 			<h2 class="h1"><?php echo esc_html( sc_ersetzen( $t['berichtTitel'] ?? '', array( 'name' => $k['name'] ) ) ); ?></h2>
 			<p class="small"><?php echo esc_html( sc_ersetzen( $t['berichtDatum'] ?? '', array( 'datum' => mysql2date( 'j.n.Y', $k['erstellt'] ) ) ) ); ?><?php echo $k['organisation'] ? ' · ' . esc_html( $k['organisation'] ) : ''; ?></p>
@@ -110,7 +113,7 @@ function sc_bericht_seite( $token ) {
 
 	<div class="two b-zwei">
 		<div>
-			<h2><?php echo esc_html( $b['gruen'] ? ( $m['gutTitel'] ?? '' ) : ( $m['gutTitelKeiner'] ?? '' ) ); ?></h2>
+			<h2><?php echo esc_html( $m['gutTitel'] ?? '' ); ?></h2>
 			<ul class="b-gut"><?php foreach ( $b['gut'] as $x ) : ?><li><?php echo esc_html( $x['name'] ); ?></li><?php endforeach; ?></ul>
 		</div>
 		<?php if ( $b['schritte'] ) : ?>
@@ -142,19 +145,16 @@ function sc_bericht_seite( $token ) {
 		<?php endforeach; ?>
 	</div>
 
-	<div class="helpcard b-hilfe">
-		<h2><?php echo esc_html( $m['hilfeTitel'] ?? ( $t['hilfeTitel'] ?? '' ) ); ?></h2>
-		<p><?php echo esc_html( $m['hilfeText'] ?? ( $t['hilfeText'] ?? '' ) ); ?></p>
-		<div class="contact">
-			<?php if ( $e['telefon'] ) : ?><a href="tel:<?php echo esc_attr( preg_replace( '/\s/', '', $e['telefon'] ) ); ?>"><?php echo esc_html( $e['telefon'] ); ?></a><?php endif; ?>
-			<?php if ( $e['kontakt_mail'] ) : ?><a href="mailto:<?php echo esc_attr( $e['kontakt_mail'] ); ?>"><?php echo esc_html( $e['kontakt_mail'] ); ?></a><?php endif; ?>
-		</div>
-		<?php if ( $e['kontakt_link'] ) : ?><p class="b-aktion"><a class="btn acc" href="<?php echo esc_url( $e['kontakt_link'] ); ?>"><?php echo esc_html( $t['kontaktKnopf'] ?? 'Kontakt' ); ?></a></p><?php endif; ?>
-	</div>
+	<div class="b-hilfe" style="margin-top:36px"><?php echo sc_hilfe_seite( $m['hilfeTitel'] ?? ( $t['hilfeTitel'] ?? '' ), $m['hilfeText'] ?? ( $t['hilfeText'] ?? '' ) ); // phpcs:ignore -- intern escaped ?></div>
 
 	<p class="b-aktion" style="margin-top:28px"><a class="btn ghost" href="<?php echo $zum_test; // phpcs:ignore ?>"><?php echo esc_html( $t['berichtNochmals'] ?? '' ); ?></a></p>
 </section>
 </div>
+<script>
+(function(){var sc=document.getElementById('sc'),platz=document.createComment('sc');
+addEventListener('beforeprint',function(){if(sc.parentNode!==document.body){sc.parentNode.insertBefore(platz,sc);document.body.insertBefore(sc,document.body.firstChild)}document.documentElement.classList.add('sc-druck')});
+addEventListener('afterprint',function(){document.documentElement.classList.remove('sc-druck');if(platz.parentNode){platz.parentNode.insertBefore(sc,platz);platz.remove()}});})();
+</script>
 	<?php
 	return ob_get_clean();
 }
@@ -184,4 +184,84 @@ function sc_test_seite() {
 	global $wpdb;
 	$id = (int) $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ('page','post') AND post_content LIKE '%[sicherheitscheck%' ORDER BY ID LIMIT 1" ); // phpcs:ignore
 	return $id ? get_permalink( $id ) : home_url( '/' );
+}
+
+/* ---------------------------------------------------------------
+ * Hilfsangebot im Stil der Fusszeile von martisam.ch: Foto, Text, Kontaktangaben mit Symbolen.
+ * ------------------------------------------------------------- */
+const SC_ICON_PFADE = array(
+	'telefon' => 'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z',
+	'mail'    => 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z',
+	'adresse' => 'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',
+);
+
+/** Kontaktzeilen: [Symbol, Text, Link]. */
+function sc_kontakt_zeilen() {
+	$e = sc_einstellung();
+	$z = array();
+	if ( $e['telefon'] ) {
+		$z[] = array( 'telefon', $e['telefon'], 'tel:' . preg_replace( '/[^0-9+]/', '', $e['telefon'] ) );
+	}
+	if ( $e['kontakt_mail'] ) {
+		$z[] = array( 'mail', $e['kontakt_mail'], 'mailto:' . $e['kontakt_mail'] );
+	}
+	if ( trim( $e['adresse'] ) ) {
+		$z[] = array( 'adresse', trim( $e['adresse'] ), '' );
+	}
+	return $z;
+}
+
+/** Hilfsangebot für Webseiten (Ergebnis und Bericht). */
+function sc_hilfe_seite( $titel, $text ) {
+	$e   = sc_einstellung();
+	$t   = sc_texte();
+	$kn  = is_wp_error( $t ) ? 'Kontakt aufnehmen' : ( $t['text']['kontaktKnopf'] ?? 'Kontakt aufnehmen' );
+	$h   = '<div class="hf">';
+	if ( $e['foto_url'] ) {
+		$h .= '<img class="hf-foto" src="' . esc_url( $e['foto_url'] ) . '" alt="' . esc_attr( $e['absender_name'] ) . '" loading="lazy">';
+	}
+	$h .= '<div class="hf-text"><h2>' . esc_html( $titel ) . '</h2><p>' . esc_html( $text ) . '</p>';
+	if ( $e['kontakt_link'] ) {
+		$h .= '<p class="b-aktion"><a class="btn acc" href="' . esc_url( $e['kontakt_link'] ) . '">' . esc_html( $kn ) . '</a></p>';
+	}
+	$h .= '</div><ul class="hf-kontakt">';
+	foreach ( sc_kontakt_zeilen() as $k ) {
+		$inhalt = nl2br( esc_html( $k[1] ) );
+		$h     .= '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' . SC_ICON_PFADE[ $k[0] ] . '"/></svg><span>' . ( $k[2] ? '<a href="' . esc_attr( $k[2] ) . '">' . $inhalt . '</a>' : $inhalt ) . '</span></li>';
+	}
+	return $h . '</ul></div>';
+}
+
+/** Hilfsangebot fürs Mail (Tabellen, damit es in allen Mailprogrammen hält). */
+function sc_hilfe_mail( $titel, $text ) {
+	$e   = sc_einstellung();
+	$t   = sc_texte();
+	$kn  = is_wp_error( $t ) ? 'Kontakt aufnehmen' : ( $t['text']['kontaktKnopf'] ?? 'Kontakt aufnehmen' );
+	$bg  = $e['hilfe_hintergrund'];
+	$fg  = $e['hilfe_text'];
+	$h   = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' . esc_attr( $bg ) . ';color:' . esc_attr( $fg ) . ';border-radius:12px;margin:30px 0 24px"><tr><td style="padding:24px">';
+	$h  .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>';
+	if ( $e['foto_url'] ) {
+		$h .= '<td valign="top" style="width:96px;padding-right:18px"><img src="' . esc_url( $e['foto_url'] ) . '" width="88" height="88" alt="' . esc_attr( $e['absender_name'] ) . '" style="display:block;width:88px;height:88px;border-radius:44px;object-fit:cover"></td>';
+	}
+	$h .= '<td valign="top"><p style="margin:0 0 8px;font-size:20px;font-weight:bold;color:' . esc_attr( $fg ) . '">' . esc_html( $titel ) . '</p>'
+		. '<p style="margin:0 0 14px;color:' . esc_attr( $fg ) . '">' . esc_html( $text ) . '</p>';
+	if ( $e['kontakt_link'] ) {
+		$h .= '<p style="margin:0"><a href="' . esc_url( $e['kontakt_link'] ) . '" style="display:inline-block;background:' . esc_attr( $e['akzent'] ) . ';color:#ffffff;text-decoration:none;font-weight:bold;padding:11px 22px;border-radius:999px">' . esc_html( $kn ) . '</a></p>';
+	}
+	$h .= '</td></tr></table>';
+	$zeilen = sc_kontakt_zeilen();
+	if ( $zeilen ) {
+		$h .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px">';
+		foreach ( $zeilen as $k ) {
+			$inhalt = nl2br( esc_html( $k[1] ) );
+			if ( $k[2] ) {
+				$inhalt = '<a href="' . esc_attr( $k[2] ) . '" style="color:' . esc_attr( $fg ) . ';text-decoration:none">' . $inhalt . '</a>';
+			}
+			$h .= '<tr><td valign="top" style="width:40px;padding:10px 0;border-top:1px solid rgba(255,255,255,.35)"><img src="' . esc_url( SC_URL . 'assets/icons/' . $k[0] . '.png' ) . '" width="24" height="24" alt="" style="display:block"></td>'
+				. '<td style="padding:10px 0;border-top:1px solid rgba(255,255,255,.35);font-size:16px;color:' . esc_attr( $fg ) . '">' . $inhalt . '</td></tr>';
+		}
+		$h .= '</table>';
+	}
+	return $h . '</td></tr></table>';
 }

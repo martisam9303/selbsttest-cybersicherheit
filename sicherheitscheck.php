@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name: Selbsttest Cybersicherheit
- * Description: Selbsttest «Wie sicher sind deine Daten?» mit Ampel, anonymer Statistik, Bericht per E-Mail und interner Auswertung. Einbinden mit dem Shortcode [sicherheitscheck].
+ * Plugin Name: Selbsttest zur Cybersicherheit
+ * Description: Selbsttest zur Cybersicherheit «Wie sicher sind deine Daten?» mit Ampel, anonymer Statistik, Bericht per E-Mail und interner Auswertung. Einbinden mit dem Shortcode [sicherheitscheck].
  * Version: 1.2.0
  * Author: Sam Marti
  * Requires at least: 6.0
@@ -107,6 +107,11 @@ function sc_tabellen_anlegen() {
 function sc_standard_einstellungen() {
 	return array(
 		'telefon'          => '+41 76 831 32 28',
+		'adresse'          => "Moosackerweg 7\n4934 Madiswil",
+		'foto_url'         => '',
+		'logo_url'         => '',
+		'hilfe_hintergrund' => '#3e4245',
+		'hilfe_text'       => '#ffffff',
 		'kontakt_mail'     => '',
 		'kontakt_link'     => 'https://martisam.ch/kontakt/',
 		'datenschutz_link' => 'https://martisam.ch/datenschutzerklaerung/',
@@ -117,7 +122,7 @@ function sc_standard_einstellungen() {
 		'zusammenfassung_stunde' => 8,
 		'zusammenfassung_intervall' => 1,
 		'aufbewahrung_monate' => 12,
-		'akzent'      => '#c8371e',
+		'akzent'      => '#e8742a',
 		'rot'         => '#d23a2a',
 		'gelb'        => '#e2a300',
 		'gruen'       => '#2f8a4e',
@@ -155,16 +160,18 @@ function sc_shortcode() {
 
 	wp_enqueue_style( 'sicherheitscheck', SC_URL . 'assets/check.css', array(), SC_VERSION );
 	$vars = sprintf(
-		'#sc{--sc-akzent:%1$s;--sc-rot:%2$s;--sc-gelb:%3$s;--sc-gruen:%4$s;--sc-hintergrund:%5$s;--sc-karte:%6$s;--sc-text:%7$s;--sc-text-leise:%8$s;--sc-linie:%9$s;--sc-schrift:%10$s;--sc-rundung:%11$dpx;--sc-knopf-rundung:%12$dpx}',
+		'#sc{--sc-hilfe-bg:%13$s;--sc-hilfe-text:%14$s;--sc-akzent:%1$s;--sc-rot:%2$s;--sc-gelb:%3$s;--sc-gruen:%4$s;--sc-hintergrund:%5$s;--sc-karte:%6$s;--sc-text:%7$s;--sc-text-leise:%8$s;--sc-linie:%9$s;--sc-schrift:%10$s;--sc-rundung:%11$dpx;--sc-knopf-rundung:%12$dpx}',
 		sanitize_hex_color( $e['akzent'] ), sanitize_hex_color( $e['rot'] ), sanitize_hex_color( $e['gelb'] ), sanitize_hex_color( $e['gruen'] ),
 		sanitize_hex_color( $e['hintergrund'] ), sanitize_hex_color( $e['karte'] ), sanitize_hex_color( $e['text'] ), sanitize_hex_color( $e['text_leise'] ),
-		sanitize_hex_color( $e['linie'] ), sc_schrift_bereinigen( $e['schrift'] ), (int) $e['rundung'], (int) $e['knopf_rundung']
+		sanitize_hex_color( $e['linie'] ), sc_schrift_bereinigen( $e['schrift'] ), (int) $e['rundung'], (int) $e['knopf_rundung'],
+		sanitize_hex_color( $e['hilfe_hintergrund'] ), sanitize_hex_color( $e['hilfe_text'] )
 	);
 	wp_add_inline_style( 'sicherheitscheck', $vars );
 
 	wp_enqueue_script( 'sicherheitscheck', SC_URL . 'assets/check.js', array(), SC_VERSION, true );
 	$cfg = array(
 		'rest'    => esc_url_raw( rest_url( 'sicherheitscheck/v1/' ) ),
+		'hilfe'   => sc_hilfe_seite( $daten['text']['hilfeTitel'] ?? '', $daten['text']['hilfeText'] ?? '' ),
 		'daten'   => $daten,
 		'kontakt' => array(
 			'telefon'     => $e['telefon'],

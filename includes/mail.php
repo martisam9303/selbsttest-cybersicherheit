@@ -21,7 +21,8 @@ function sc_mail_rahmen( $inhalt ) {
 	return '<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f3f1ee">'
 		. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f1ee"><tr><td align="center" style="padding:24px 12px">'
 		. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#ffffff;border-radius:12px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:' . esc_attr( $e['text'] ) . '">'
-		. '<tr><td style="padding:28px 28px 8px">' . $inhalt . '</td></tr></table></td></tr></table></body></html>';
+		. ( $e['logo_url'] ? '<tr><td style="padding:24px 28px 0"><img src="' . esc_url( $e['logo_url'] ) . '" alt="" style="display:block;max-width:180px;max-height:60px;width:auto;height:auto"></td></tr>' : '' )
+		. '<tr><td style="padding:24px 28px 8px">' . $inhalt . '</td></tr></table></td></tr></table></body></html>';
 }
 
 function sc_mail_absatz( $t, $stil = '' ) {
@@ -67,14 +68,14 @@ function sc_bericht_senden( $name, $email, $gruppe, $total, $areas, $listen, $li
 
 	// Ergebnis
 	$l  = sc_ampel( $total );
-	$h .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 6px;background:' . esc_attr( sc_hell( $f[ $l ], 0.88 ) ) . ';border-radius:12px"><tr>'
+	$h .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 6px;background:#f2f3f3;border-radius:12px;border-left:6px solid ' . esc_attr( $f[ $l ] ) . '"><tr>'
 		. '<td style="padding:18px 6px 18px 20px;width:70px;font-size:40px;font-weight:bold;line-height:1">' . (int) $total . '</td>'
 		. '<td style="padding:18px 20px 18px 10px"><strong>' . esc_html( sc_ersetzen( $m['gesamt'] ?? '{punkte} von 100 Punkten', array( 'punkte' => $total ) ) ) . '</strong><br>'
 		. '<span style="color:#5d5750">' . esc_html( sc_gruen_satz( $m, $b ) ) . '</span></td></tr></table>';
 
 	// Das Positive
 	if ( $b['gut'] ) {
-		$h .= $h2( $b['gruen'] ? ( $m['gutTitel'] ?? 'Das machst du schon gut' ) : ( $m['gutTitelKeiner'] ?? 'Hier bist du schon am weitesten' ) );
+		$h .= $h2( $m['gutTitel'] ?? 'Hier bist du schon ganz gut unterwegs' );
 		foreach ( $b['gut'] as $x ) {
 			$h .= '<p style="margin:0 0 6px"><span style="color:' . esc_attr( $f['g'] ) . ';font-weight:bold">✓</span> ' . esc_html( $x['name'] ) . '</p>';
 		}
@@ -88,7 +89,7 @@ function sc_bericht_senden( $name, $email, $gruppe, $total, $areas, $listen, $li
 		foreach ( $b['schritte'] as $x ) {
 			$n++;
 			$h .= '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 12px"><tr>'
-				. '<td valign="top" style="width:34px"><span style="display:inline-block;width:26px;height:26px;line-height:26px;border-radius:13px;text-align:center;background:' . esc_attr( sc_hell( $akz, 0.85 ) ) . ';color:' . esc_attr( $akz ) . ';font-weight:bold;font-size:14px">' . $n . '</span></td>'
+				. '<td valign="top" style="width:34px"><span style="display:inline-block;width:26px;height:26px;line-height:26px;border-radius:13px;text-align:center;background:#eceeee;color:' . esc_attr( $e['hilfe_hintergrund'] ) . ';font-weight:bold;font-size:14px">' . $n . '</span></td>'
 				. '<td valign="top"><strong>' . esc_html( $x['name'] ) . '</strong><br>' . esc_html( $x['schritt'] ?? '' ) . '</td></tr></table>';
 		}
 	}
@@ -99,18 +100,8 @@ function sc_bericht_senden( $name, $email, $gruppe, $total, $areas, $listen, $li
 		$h .= '<p style="margin:0 0 6px;font-size:14px;color:#5d5750">' . esc_html( $m['berichtHinweis'] ?? '' ) . '</p>';
 	}
 
-	// Hilfsangebot: hell und herzlich
-	$h .= '<div style="background:' . esc_attr( sc_hell( $akz, 0.92 ) ) . ';border-radius:12px;padding:22px 24px;margin:30px 0 24px">'
-		. '<p style="margin:0 0 8px;font-size:18px;font-weight:bold">' . esc_html( $m['hilfeTitel'] ?? ( $t['hilfeTitel'] ?? '' ) ) . '</p>'
-		. '<p style="margin:0 0 12px">' . esc_html( $m['hilfeText'] ?? ( $t['hilfeText'] ?? '' ) ) . '</p>';
-	$kontakt = array_filter( array( $e['telefon'], $e['kontakt_mail'] ) );
-	if ( $kontakt ) {
-		$h .= '<p style="margin:0 0 12px;font-weight:bold">' . esc_html( implode( ' · ', $kontakt ) ) . '</p>';
-	}
-	if ( $e['kontakt_link'] ) {
-		$h .= '<p style="margin:0"><a href="' . esc_url( $e['kontakt_link'] ) . '" style="color:' . esc_attr( $akz ) . ';font-weight:bold">' . esc_html( $t['kontaktKnopf'] ?? 'Kontakt' ) . ' →</a></p>';
-	}
-	$h .= '</div>';
+	// Hilfsangebot im Stil der Fusszeile
+	$h .= sc_hilfe_mail( $m['hilfeTitel'] ?? ( $t['hilfeTitel'] ?? '' ), $m['hilfeText'] ?? ( $t['hilfeText'] ?? '' ) );
 	$h .= sc_mail_absatz( $m['gruss'] ?? '' );
 	$h .= sc_mail_absatz( $m['fuss'] ?? '', 'font-size:13px;color:#8a837b' );
 

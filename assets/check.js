@@ -145,7 +145,7 @@ async function showResult(){
  <h2>${esc(TEXT.ampelTitel)}</h2><p class="hint">${esc(TEXT.ampelHinweis)}</p><div class="legend" id="lg" hidden><span><i></i>${esc(TEXT.legendeDu)}</span><span><i class="a"></i>${esc(TEXT.legendeAlle)}</span></div>
  ${groups.map(([l,list])=>`<h3 class="grp"><span class="dot ${l}"></span>${esc(TEXT.ampel[l])}</h3><div class="rows">${list.map(b=>{const p=r.areas[b.id];return `<details class="row"><summary><div class="dot ${l}"></div><div><h3>${esc(b.name)}</h3><p>${esc(l==='g'?b.lob:b.schritt)}</p><div class="cmp"><b style="width:${p}%"></b><u data-a="${b.id}" hidden></u></div><span class="chev"><span class="z">${esc(TEXT.details)} ▾</span><span class="o">${esc(TEXT.zuklappen)} ▴</span></span></div><div class="pts">${p}</div></summary><div class="det">${details(b)}</div></details>`}).join('')}</div>`).join('')}
  <div class="two"><div class="card" id="offer"></div>
-  <div class="helpcard"><h2>${esc(TEXT.hilfeTitel)}</h2><p>${esc(TEXT.hilfeText)}</p><div class="contact">${K.telefon?`<a href="tel:${esc(K.telefon.replace(/\s/g,''))}">${esc(K.telefon)}</a>`:''}${km}</div><p><a class="btn acc" href="${esc(K.link||'#')}" target="_blank" rel="noopener">${esc(TEXT.kontaktKnopf)}</a></p><p>${esc(TEXT.hilfeSchluss)}</p></div></div>
+  </div><div style="margin-top:24px">${CFG.hilfe||''}</div>
  <div class="nav"><button class="btn ghost" id="again">${esc(TEXT.neu)}</button><a class="btn ghost" href="#statistik">${esc(TEXT.statistikLink)}</a></div>`;
  renderOffer();
  SC.scrollIntoView?.({block:'start'});

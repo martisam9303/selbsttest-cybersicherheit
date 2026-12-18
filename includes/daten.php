@@ -75,6 +75,12 @@ function sc_texte_ergaenzen( $d ) {
 		'mail.ampelTitel' => 'Deine Ampel pro Bereich',
 		'mail.gesamt'     => 'Gesamtscore: {punkte} von 100 Punkten',
 		'gesendet'        => 'Danke! Bericht und Checklisten sind unterwegs zu {mail}. Hier sind die Checklisten schon mal:',
+		'kicker'          => 'Selbsttest Cybersicherheit',
+		'berichtDatum'    => 'Selbsttest vom {datum}',
+		'mail.betreff'    => 'Dein Ergebnis: Selbsttest Cybersicherheit',
+		'mail.fuss'       => 'Du erhältst dieses E-Mail, weil du auf martisam.ch den Selbsttest gemacht und den Bericht angefordert hast.',
+		'mail.gutTitel'   => 'Das machst du schon gut',
+		'mail.gruenKeiner' => 'Am weitesten bist du schon bei: {bereich}.',
 	);
 	foreach ( $ersetzt as $pfad => $alt ) {
 		$teile = explode( '.', $pfad );

@@ -17,6 +17,12 @@ add_action( 'admin_init', function () {
 	register_setting( 'sc_einstellungen', 'sc_einstellungen', array( 'sanitize_callback' => 'sc_einstellungen_bereinigen' ) );
 	if ( get_option( 'sc_db_version' ) !== SC_VERSION ) {
 		sc_tabellen_anlegen();
+		// Alte Standard-Akzentfarbe durch das Orange von martisam.ch ersetzen (nur wenn nie geändert)
+		$e = get_option( 'sc_einstellungen' );
+		if ( is_array( $e ) && ( $e['akzent'] ?? '' ) === '#c8371e' ) {
+			$e['akzent'] = '#e8742a';
+			update_option( 'sc_einstellungen', $e );
+		}
 	}
 } );
 
@@ -36,10 +42,11 @@ function sc_einstellungen_bereinigen( $in ) {
 	foreach ( array( 'kontakt_mail', 'antwort_adresse', 'zusammenfassung_an' ) as $k ) {
 		$out[ $k ] = sanitize_email( $in[ $k ] ?? '' );
 	}
-	foreach ( array( 'kontakt_link', 'datenschutz_link' ) as $k ) {
+	$out['adresse'] = sanitize_textarea_field( $in['adresse'] ?? '' );
+	foreach ( array( 'kontakt_link', 'datenschutz_link', 'foto_url', 'logo_url' ) as $k ) {
 		$out[ $k ] = esc_url_raw( $in[ $k ] ?? '' );
 	}
-	foreach ( array( 'akzent', 'rot', 'gelb', 'gruen', 'hintergrund', 'karte', 'text', 'text_leise', 'linie' ) as $k ) {
+	foreach ( array( 'akzent', 'rot', 'gelb', 'gruen', 'hintergrund', 'karte', 'text', 'text_leise', 'linie', 'hilfe_hintergrund', 'hilfe_text' ) as $k ) {
 		$out[ $k ] = sanitize_hex_color( $in[ $k ] ?? '' ) ?: $s[ $k ];
 	}
 	$out['zusammenfassung_tag']       = min( 7, max( 1, (int) ( $in['zusammenfassung_tag'] ?? 1 ) ) );
@@ -59,6 +66,20 @@ function sc_seite_einstellungen() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
+	wp_enqueue_media();
+	add_action( 'admin_footer', function () {
+		?>
+		<script>
+		document.addEventListener('click', function (e) {
+			var b = e.target.closest('.sc-medien'); if (!b || !window.wp || !wp.media) return;
+			e.preventDefault();
+			var f = wp.media({ title: 'Bild wählen', library: { type: 'image' }, multiple: false });
+			f.on('select', function () { var a = f.state().get('selection').first().toJSON(); document.getElementById(b.dataset.ziel).value = a.url; });
+			f.open();
+		});
+		</script>
+		<?php
+	} );
 	$e    = sc_einstellung();
 	$n    = 'sc_einstellungen';
 	$tage = array( 1 => 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag' );
@@ -86,6 +107,14 @@ function sc_seite_einstellungen() {
 				$feld( 'kontakt_link', 'Link zur Kontaktseite', 'url' );
 				$feld( 'datenschutz_link', 'Link zur Datenschutzerklärung', 'url' );
 				?>
+				<tr><th scope="row"><label for="adresse">Adresse</label></th><td><textarea id="adresse" name="<?php echo esc_attr( $n ); ?>[adresse]" rows="2" class="regular-text"><?php echo esc_textarea( $e['adresse'] ); ?></textarea></td></tr>
+				<?php foreach ( array( 'foto_url' => 'Foto (rund angezeigt)', 'logo_url' => 'Logo (oben im Mail und im Bericht)' ) as $k => $l ) : ?>
+				<tr><th scope="row"><label for="<?php echo esc_attr( $k ); ?>"><?php echo esc_html( $l ); ?></label></th><td>
+					<input type="url" id="<?php echo esc_attr( $k ); ?>" name="<?php echo esc_attr( $n ); ?>[<?php echo esc_attr( $k ); ?>]" value="<?php echo esc_attr( $e[ $k ] ); ?>" class="regular-text">
+					<button type="button" class="button sc-medien" data-ziel="<?php echo esc_attr( $k ); ?>">Aus Mediathek wählen</button>
+					<?php if ( $e[ $k ] ) : ?><br><img src="<?php echo esc_url( $e[ $k ] ); ?>" alt="" style="max-height:70px;margin-top:8px<?php echo 'foto_url' === $k ? ';border-radius:50%' : ''; ?>"><?php endif; ?>
+				</td></tr>
+				<?php endforeach; ?>
 			</table>
 			<h2>E-Mails</h2>
 			<table class="form-table" role="presentation">
@@ -119,6 +148,8 @@ function sc_seite_einstellungen() {
 			<table class="form-table" role="presentation">
 				<?php
 				$feld( 'akzent', 'Akzentfarbe (Knöpfe, Auswahl)', 'color' );
+				$feld( 'hilfe_hintergrund', 'Hilfsangebot: Hintergrund', 'color' );
+				$feld( 'hilfe_text', 'Hilfsangebot: Schrift', 'color' );
 				$feld( 'rot', 'Ampel rot', 'color' );
 				$feld( 'gelb', 'Ampel gelb', 'color' );
 				$feld( 'gruen', 'Ampel grün', 'color' );

@@ -140,9 +140,11 @@ async function showResult(){
  S.worst=worst.id;S.easy=easy.id;
  const urgent=sorted.filter(b=>r.areas[b.id]<75).slice(0,3);S.choices=(urgent.length?urgent:[worst]).map(b=>b.id);
  if(!S.picks)S.picks=[S.choices[0]];
- const groups=['r','y','g'].map(l=>[l,sorted.filter(b=>lamp(r.areas[b.id])===l)]).filter(g=>g[1].length);
+ const desc=[...sorted].reverse(),gruen=desc.filter(b=>lamp(r.areas[b.id])==='g'),M=TEXT.mail||{};
+ const positiv=gruen.length?fill(M.gruenAnteil||'',{g:gruen.length,n:ar.length}):(M.gruenKeiner||'');
+ const groups=['g','y','r'].map(l=>[l,desc.filter(b=>lamp(r.areas[b.id])===l)]).filter(g=>g[1].length);
  const km=K.mail?`<a href="mailto:${esc(K.mail)}">${esc(K.mail)}</a>`:'';
- R.innerHTML=`<div class="top">${ring(r.total)}<div><span class="tag">${esc(TEXT.ergebnisTag)}</span><h2 class="h1">${esc(TEXT.urteil[lamp(r.total)])}</h2><p>${esc(fill(TEXT.schwachUndLeicht,{schwach:worst.name,leicht:easy.name}))}</p><p class="small" id="cmpTxt"></p></div></div>
+ R.innerHTML=`<div class="top">${ring(r.total)}<div><span class="tag">${esc(TEXT.ergebnisTag)}</span><h2 class="h1">${esc(TEXT.urteil[lamp(r.total)])}</h2>${positiv?`<p><strong>${esc(positiv)}</strong></p>`:''}<p>${esc(fill(TEXT.schwachUndLeicht,{schwach:worst.name,leicht:easy.name}))}</p><p class="small" id="cmpTxt"></p></div></div>
  <h2>${esc(TEXT.ampelTitel)}</h2><p class="hint">${esc(TEXT.ampelHinweis)}</p><div class="legend" id="lg" hidden><span><i></i>${esc(TEXT.legendeDu)}</span><span><i class="a"></i>${esc(TEXT.legendeAlle)}</span></div>
  ${groups.map(([l,list])=>`<h3 class="grp"><span class="dot ${l}"></span>${esc(TEXT.ampel[l])}</h3><div class="rows">${list.map(b=>{const p=r.areas[b.id];return `<details class="row"><summary><div class="dot ${l}"></div><div><h3>${esc(b.name)}</h3><p>${esc(l==='g'?b.lob:b.schritt)}</p><div class="cmp"><b style="width:${p}%"></b><u data-a="${b.id}" hidden></u></div><span class="chev"><span class="z">${esc(TEXT.details)} ▾</span><span class="o">${esc(TEXT.zuklappen)} ▴</span></span></div><div class="pts">${p}</div></summary><div class="det">${details(b)}</div></details>`}).join('')}</div>`).join('')}
  <div class="two"><div class="card" id="offer"></div>

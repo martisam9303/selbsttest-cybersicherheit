@@ -27,7 +27,7 @@
   "ergebnisTag": "Dein Ergebnis",
   "ampelTitel": "Deine Ampel pro Bereich",
   "punkteVon": "von 100 Punkten",
-  "schwachUndLeicht": "Am meisten Aufmerksamkeit braucht der Bereich «{schwach}». Am schnellsten selbst verbessern kannst du «{leicht}».",
+  "schwachUndLeicht": "Am schnellsten selbst verbessern kannst du «{leicht}». Am meisten Aufmerksamkeit braucht «{schwach}».",
   "vergleichFehlt": "Der Vergleich mit anderen erscheint, sobald der Test auf der Website läuft.",
   "vergleichWenige": "Teilnahmen bisher: {n}. Ab 5 Teilnahmen siehst du hier den Vergleich mit anderen.",
   "vergleich": "Der Durchschnitt aller {n} Teilnehmenden liegt bei {d} Punkten. Du schneidest besser ab als {p} % von ihnen.",

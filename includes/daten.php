@@ -76,6 +76,7 @@ function sc_texte_ergaenzen( $d ) {
 		'mail.gesamt'     => 'Gesamtscore: {punkte} von 100 Punkten',
 		'gesendet'        => 'Danke! Bericht und Checklisten sind unterwegs zu {mail}. Hier sind die Checklisten schon mal:',
 		'kicker'          => 'Selbsttest Cybersicherheit',
+		'schwachUndLeicht' => 'Am meisten Aufmerksamkeit braucht der Bereich «{schwach}». Am schnellsten selbst verbessern kannst du «{leicht}».',
 		'berichtDatum'    => 'Selbsttest vom {datum}',
 		'mail.betreff'    => 'Dein Ergebnis: Selbsttest Cybersicherheit',
 		'mail.fuss'       => 'Du erhältst dieses E-Mail, weil du auf martisam.ch den Selbsttest gemacht und den Bericht angefordert hast.',

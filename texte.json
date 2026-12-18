@@ -1,0 +1,1134 @@
+{
+ "_hinweis": "Ausgangsfassung der Texte. Nach dem ersten Aktivieren bearbeitest du alles im WordPress-Backend unter Selbsttest > Fragen und Texte. Diese Datei wird nur noch gelesen, wenn du dort «Auf Standard zurücksetzen» wählst oder neue Standardtexte übernimmst.",
+ "version": 1,
+ "text": {
+  "kicker": "Selbsttest Cybersicherheit",
+  "titel": "Wie sicher sind deine Daten?",
+  "untertitel": "Der Sicherheits-Check für Firmen, Vereine, Institutionen und Privatpersonen.",
+  "intro": "Gut 20 Fragen aus dem Alltag, etwa sechs Minuten. Am Schluss siehst du sofort, wo du gut aufgestellt bist und wo du am besten anfängst.",
+  "anonym": "Der Test ist anonym. Gespeichert werden nur deine Antworten und die Gruppe (z. B. Verein), ohne Namen, Adresse oder Gerätedaten. Daraus entsteht eine Statistik, die alle sehen können.",
+  "weiter": "Weiter",
+  "zurueck": "Zurück",
+  "auswertung": "Auswertung anzeigen",
+  "ueberspringen": "Frage überspringen",
+  "erklaerung": "Was ist damit gemeint?",
+  "frage": "Frage",
+  "von": "von",
+  "ampel": {
+   "g": "Gut aufgestellt",
+   "y": "Genauer hinschauen",
+   "r": "Hier zuerst handeln"
+  },
+  "urteil": {
+   "g": "Du bist gut aufgestellt.",
+   "y": "Eine solide Basis mit ein paar Baustellen.",
+   "r": "Hier gibt es einiges zu tun, und du weisst jetzt, wo anfangen."
+  },
+  "ergebnisTag": "Dein Ergebnis",
+  "ampelTitel": "Deine Ampel pro Bereich",
+  "punkteVon": "von 100 Punkten",
+  "schwachUndLeicht": "Am meisten Aufmerksamkeit braucht der Bereich «{schwach}». Am schnellsten selbst verbessern kannst du «{leicht}».",
+  "vergleichFehlt": "Der Vergleich mit anderen erscheint, sobald der Test auf der Website läuft.",
+  "vergleichWenige": "Teilnahmen bisher: {n}. Ab 5 Teilnahmen siehst du hier den Vergleich mit anderen.",
+  "vergleich": "Der Durchschnitt aller {n} Teilnehmenden liegt bei {d} Punkten. Du schneidest besser ab als {p} % von ihnen.",
+  "legendeDu": "Deine Punkte",
+  "legendeAlle": "Durchschnitt aller Teilnehmenden",
+  "angebotTag": "Gratis: Bericht und Checkliste",
+  "angebotTitel": "Dein Ergebnis und die wichtigsten Massnahmen per E-Mail",
+  "angebotText": "Wähle, für welche Bereiche du eine Checkliste möchtest. Wir schicken dir dazu deinen Bericht mit der Ampel.",
+  "wahlSchwach": "Grösster Handlungsbedarf",
+  "wahlLeicht": "Am schnellsten selbst erledigt",
+  "fehlerWahl": "Bitte wähle mindestens einen Bereich.",
+  "ampelHinweis": "Tippe auf einen Bereich, um zu sehen, wie die Bewertung zustande kommt.",
+  "details": "Details",
+  "zuklappen": "Zuklappen",
+  "deineAntwort": "Deine Antwort",
+  "besser": "Besser",
+  "uebersprungen": "Übersprungen",
+  "punkte": "Punkte",
+  "datenschutzText": "Mehr dazu in der Datenschutzerklärung.",
+  "kontaktKnopf": "Kontakt aufnehmen",
+  "feldName": "Name",
+  "feldMail": "E-Mail",
+  "feldOrg": "Firma, Verein oder Institution (freiwillig)",
+  "einverstanden": "Ich bin einverstanden, dass Sam Marti mir den Bericht und die Checkliste schickt und mich einmal kontaktieren darf. Meine Angaben werden nicht mit meinen anonymen Testantworten verknüpft und nicht weitergegeben.",
+  "senden": "Bericht und Checkliste erhalten",
+  "fehlerFelder": "Bitte Name und eine gültige E-Mail-Adresse angeben.",
+  "fehlerOk": "Bitte bestätige das Einverständnis.",
+  "gesendet": "Danke! Bericht und Checklisten sind unterwegs zu {mail}. Hier sind die Checklisten schon mal:",
+  "kopieren": "Checkliste kopieren",
+  "kopiert": "Kopiert.",
+  "hilfeTitel": "Lieber gemeinsam anschauen?",
+  "hilfeText": "Ich bin Sam Marti und betreue Websites und die IT-Sicherheit von KMU, Vereinen und Institutionen im Oberaargau. Wenn du nicht weisst, wo anfangen, oder einfach eine zweite Meinung willst: Ruf mich an oder schreib mir. Wir schauen dein Ergebnis zusammen an und finden die zwei, drei Schritte, die am meisten bringen.",
+  "hilfeSchluss": "Ich freue mich, von dir zu hören.",
+  "neu": "Test neu starten",
+  "statistikLink": "Gesamtstatistik ansehen",
+  "statTag": "Anonyme Statistik",
+  "statTitel": "So sicher sind die Teilnehmenden",
+  "statSchwach": "Am schwächsten: {bereich}",
+  "statText": "Durchschnittliche Punkte aller Teilnahmen, ohne Namen oder persönliche Angaben.",
+  "statLeer": "Noch hat niemand teilgenommen. Sei die erste Person.",
+  "statFehlt": "Die Statistik ist hier gerade nicht erreichbar. Sie erscheint, sobald der Test auf der Website läuft.",
+  "statTeilnahmen": "Teilnahmen",
+  "statSchnitt": "Punkte im Schnitt",
+  "statBereiche": "Durchschnitt pro Bereich",
+  "statGruppen": "Gesamtscore nach Gruppe",
+  "zurueckZumTest": "Zurück zum Test",
+  "gruppen": {
+   "firma": "Firmen",
+   "verein": "Vereine",
+   "institution": "Institutionen",
+   "privat": "Privatpersonen"
+  },
+  "fehlerSenden": "Das Senden hat nicht geklappt. Bitte versuch es später noch einmal oder melde dich direkt bei mir.",
+  "mail": {
+   "betreff": "Dein Ergebnis: Selbsttest Cybersicherheit",
+   "anrede": "Hallo {name}",
+   "einleitung": "Danke, dass du den Selbsttest gemacht hast. Hier ist dein Ergebnis mit den Checklisten, die du gewählt hast.",
+   "gesamt": "Gesamtscore: {punkte} von 100 Punkten",
+   "ampelTitel": "Deine Ampel pro Bereich",
+   "checklistenTitel": "Deine Checklisten",
+   "gruss": "Herzliche Grüsse\nSam Marti",
+   "fuss": "Du erhältst dieses E-Mail, weil du auf martisam.ch den Selbsttest gemacht und den Bericht angefordert hast."
+  },
+  "start": "Zum Start"
+ },
+ "bereiche": [
+  {
+   "id": "pw",
+   "name": "Passwörter und Anmeldung",
+   "gewicht": 1.5,
+   "leicht": 3,
+   "schritt": "Richte einen Passwort-Manager ein und schalte für dein E-Mail-Konto die Zwei-Faktor-Anmeldung ein.",
+   "lob": "Deine Konten sind gut geschützt.",
+   "checkliste": [
+    "Passwort-Manager einrichten (z. B. Bitwarden) und das Master-Passwort auf Papier an einem sicheren Ort ablegen.",
+    "Zwei-Faktor-Anmeldung zuerst für E-Mail, E-Banking und Website-Zugänge einschalten.",
+    "Ersatzcodes ausdrucken und zum Master-Passwort legen.",
+    "Auf haveibeenpwned.com prüfen, ob deine E-Mail-Adresse in Datenlecks vorkommt.",
+    "Wiederverwendete Passwörter Schritt für Schritt ersetzen, die wichtigsten Konten zuerst.",
+    "Keine gemeinsamen Logins: Jede Person bekommt ein eigenes Konto."
+   ]
+  },
+  {
+   "id": "upd",
+   "name": "Updates",
+   "gewicht": 1.2,
+   "leicht": 4,
+   "schritt": "Schalte automatische Updates auf allen Computern und Handys ein und plane Ersatz für Geräte, die keine Updates mehr bekommen.",
+   "lob": "Deine Geräte sind auf dem neuesten Stand.",
+   "checkliste": [
+    "Automatische Updates für System und Apps auf allen Computern einschalten.",
+    "Auf jedem Handy automatische Updates einschalten, auch auf privaten Handys, die geschäftlich genutzt werden.",
+    "Browser und Office-Programme automatisch aktualisieren lassen.",
+    "Geräte auflisten, die keine Sicherheitsupdates mehr bekommen (z. B. Windows 10), und Ersatz einplanen.",
+    "Router, Drucker und NAS einmal im Quartal auf neue Firmware prüfen."
+   ]
+  },
+  {
+   "id": "bak",
+   "name": "Datensicherung",
+   "gewicht": 1.5,
+   "leicht": 6,
+   "schritt": "Richte eine automatische Sicherung ein, mit einer Kopie, die nicht ständig am Computer hängt.",
+   "lob": "Deine Daten sind gut gesichert.",
+   "checkliste": [
+    "Aufschreiben, welche Daten wichtig sind und wo sie liegen (Computer, Cloud, Server).",
+    "Automatische Sicherung einrichten (z. B. Time Machine, Windows-Dateiversionsverlauf oder ein Cloud-Backup).",
+    "3-2-1-Regel: drei Kopien, auf zwei verschiedenen Medien, eine davon ausser Haus.",
+    "Eine Sicherung regelmässig vom Computer trennen, damit ein Erpressungstrojaner sie nicht erreicht.",
+    "Zweimal im Jahr testen, ob sich eine Datei wiederherstellen lässt."
+   ]
+  },
+  {
+   "id": "mail",
+   "name": "E-Mail und Betrug",
+   "gewicht": 1.2,
+   "leicht": 1,
+   "schritt": "Vereinbart die Regel: Bei Geld, Passwörtern oder Zeitdruck wird immer über eine bekannte Nummer zurückgerufen.",
+   "lob": "Du erkennst Betrugsversuche gut.",
+   "checkliste": [
+    "Rückruf-Regel einführen: Bei Geld, Passwörtern oder Eile selbst über eine bekannte Nummer zurückrufen.",
+    "Nie über einen Link in einer Nachricht einloggen, sondern selbst die App oder Website öffnen.",
+    "Neue Bankverbindungen von Lieferanten nie nur per E-Mail akzeptieren.",
+    "Verdächtige Nachrichten beim Bundesamt für Cybersicherheit (BACS) melden.",
+    "Alle im Team kurz schulen, auch zu gefälschten Anrufen und Stimmen mit KI."
+   ]
+  },
+  {
+   "id": "ger",
+   "name": "Geräte",
+   "gewicht": 1,
+   "leicht": 4,
+   "schritt": "Aktiviere Sperre und Verschlüsselung auf allen Geräten und ändere die Standardpasswörter von Druckern und Kameras.",
+   "lob": "Deine Geräte sind gut abgesichert.",
+   "checkliste": [
+    "Sperre mit Code, Fingerabdruck oder Gesicht auf allen Computern und Handys.",
+    "Festplattenverschlüsselung einschalten (FileVault auf dem Mac, BitLocker auf Windows).",
+    "Ortung und Fernlöschung aktivieren («Wo ist?» bzw. «Mein Gerät finden»).",
+    "Ab-Werk-Passwörter von Druckern, Kameras und anderen Geräten ändern.",
+    "Eine Liste aller Geräte führen, die mit dem Internet verbunden sind."
+   ]
+  },
+  {
+   "id": "net",
+   "name": "Netzwerk und WLAN",
+   "gewicht": 1,
+   "leicht": 2,
+   "schritt": "Ändere das Passwort deines Routers und richte ein Gäste-WLAN ein.",
+   "lob": "Dein Netzwerk ist gut eingerichtet.",
+   "checkliste": [
+    "Admin-Passwort des Routers ändern (nicht das vom Aufkleber).",
+    "WLAN mit WPA2 oder WPA3 und einem langen Passwort schützen.",
+    "Gäste-WLAN für Besuch und smarte Geräte einrichten.",
+    "Fernzugriff und WPS am Router ausschalten, wenn du sie nicht brauchst.",
+    "Firmware des Routers aktuell halten."
+   ]
+  },
+  {
+   "id": "web",
+   "name": "Website",
+   "gewicht": 1,
+   "leicht": 7,
+   "schritt": "Sorge für regelmässige Updates und Backups deiner Website, am besten mit einem Wartungsvertrag.",
+   "lob": "Deine Website wird gut gepflegt.",
+   "checkliste": [
+    "Klären, wer für Updates und Backups der Website zuständig ist.",
+    "System, Plugins und Themes regelmässig aktualisieren.",
+    "Nicht verwendete Plugins und Themes löschen.",
+    "Zwei-Faktor-Anmeldung für alle Admin-Zugänge einschalten.",
+    "Automatische Backups einrichten, getrennt vom Webhosting gespeichert.",
+    "Admin-Konten prüfen: nur Personen, die wirklich Zugriff brauchen."
+   ]
+  },
+  {
+   "id": "not",
+   "name": "Notfall",
+   "gewicht": 1,
+   "leicht": 5,
+   "schritt": "Schreib einen einseitigen Notfallplan: Wen rufst du an, was trennst du vom Netz, und wo liegen die Sicherungen?",
+   "lob": "Du weisst, was im Ernstfall zu tun ist.",
+   "checkliste": [
+    "Einseitigen Notfallplan schreiben und ausgedruckt ablegen.",
+    "Wichtige Nummern notieren: IT-Betreuung, Bank, Polizei, Versicherung.",
+    "Festlegen: Betroffene Geräte vom Netz trennen, aber nicht ausschalten.",
+    "Ersatzcodes und Notfall-Zugänge an einem sicheren Ort aufbewahren.",
+    "Prüfen, ob eine Cyber-Versicherung sinnvoll ist."
+   ]
+  }
+ ],
+ "fragen": [
+  {
+   "id": "gruppe",
+   "typ": "karten",
+   "frage": "Für wen machst du den Test?",
+   "hilfe": "Damit passen wir die Fragen an.",
+   "erklaerung": "Firmen, Vereine und Institutionen bekommen ein paar zusätzliche Fragen, zum Beispiel zum Team. Die Gruppe fliesst anonym in die Statistik.",
+   "antworten": [
+    {
+     "id": "firma",
+     "text": "Firma",
+     "punkte": null,
+     "icon": "firma"
+    },
+    {
+     "id": "verein",
+     "text": "Verein",
+     "punkte": null,
+     "icon": "verein"
+    },
+    {
+     "id": "institution",
+     "text": "Institution",
+     "punkte": null,
+     "icon": "institution"
+    },
+    {
+     "id": "privat",
+     "text": "Privat",
+     "punkte": null,
+     "icon": "privat"
+    }
+   ],
+   "etikett": "Zum Start"
+  },
+  {
+   "id": "geraete",
+   "typ": "matrix",
+   "ohnePunkte": true,
+   "frage": {
+    "alle": "Wie viele Geräte sind bei euch geschäftlich im Einsatz?",
+    "privat": "Wie viele Geräte gibt es in deinem Haushalt?"
+   },
+   "hilfe": "Wähle pro Zeile eine Anzahl. Diese Frage gibt keine Punkte.",
+   "erklaerung": "So bekommen wir ein Gefühl für die Grösse. In der Statistik lassen sich die Ergebnisse dann nach Grösse vergleichen.",
+   "zeilen": [
+    {
+     "id": "computer",
+     "text": "Computer und Laptops"
+    },
+    {
+     "id": "tablets",
+     "text": "Tablets"
+    },
+    {
+     "id": "handys",
+     "text": "Handys"
+    }
+   ],
+   "spalten": [
+    {
+     "id": "s0",
+     "text": {
+      "alle": "keine",
+      "privat": "keine"
+     }
+    },
+    {
+     "id": "s1",
+     "text": {
+      "alle": "1",
+      "privat": "1"
+     }
+    },
+    {
+     "id": "s2",
+     "text": {
+      "alle": "2–5",
+      "privat": "2–3"
+     }
+    },
+    {
+     "id": "s3",
+     "text": {
+      "alle": "6–20",
+      "privat": "4–5"
+     }
+    },
+    {
+     "id": "s4",
+     "text": {
+      "alle": "mehr als 20",
+      "privat": "mehr als 5"
+     }
+    }
+   ],
+   "etikett": "Zum Start"
+  },
+  {
+   "id": "pw1",
+   "bereich": "pw",
+   "typ": "mehrfach",
+   "wertung": "mix",
+   "gewicht": 1.5,
+   "frage": "Wie bewahrst du deine Passwörter auf?",
+   "hilfe": "Kreuz alles an, was vorkommt. Die meisten mischen mehrere Wege.",
+   "erklaerung": "Ein Passwort-Manager ist ein Programm, das für jedes Konto ein eigenes, starkes Passwort speichert, zum Beispiel Bitwarden, 1Password oder der Schlüsselbund von Apple. Du merkst dir nur noch ein einziges Passwort.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Ich nutze meist dasselbe oder ähnliche Passwörter",
+     "punkte": 0
+    },
+    {
+     "id": "a2",
+     "text": "Ich merke sie mir im Kopf",
+     "punkte": 0.3
+    },
+    {
+     "id": "a3",
+     "text": "Auf Zetteln, in einem Heft oder in einer Datei",
+     "punkte": 0.3
+    },
+    {
+     "id": "a4",
+     "text": "Im Browser gespeichert",
+     "punkte": 0.6
+    },
+    {
+     "id": "a5",
+     "text": "In einem Passwort-Manager",
+     "punkte": 1
+    }
+   ],
+   "keine": "Weiss ich nicht",
+   "tipp": "Alle Passwörter in einem Passwort-Manager, für jedes Konto ein eigenes."
+  },
+  {
+   "id": "pw2",
+   "bereich": "pw",
+   "typ": "knoepfe",
+   "gewicht": 2,
+   "frage": "Wenn du dich auf einem neuen Gerät in dein E-Mail-Konto einloggst: Musst du ausser dem Passwort noch einen Code eingeben oder in einer App bestätigen?",
+   "erklaerung": "Das nennt sich Zwei-Faktor-Anmeldung. Selbst wenn jemand dein Passwort kennt, kommt er ohne dein Handy nicht hinein. Das ist der wichtigste Schutz für dein E-Mail-Konto.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Ja",
+     "punkte": 1
+    },
+    {
+     "id": "a2",
+     "text": "Nein",
+     "punkte": 0
+    },
+    {
+     "id": "a3",
+     "text": "Weiss nicht",
+     "punkte": 0
+    }
+   ]
+  },
+  {
+   "id": "pw3",
+   "bereich": "pw",
+   "typ": "matrix",
+   "gewicht": 1.3,
+   "frage": "Und wenn du dich bei diesen Diensten einloggst: Musst du dort auch einen Code eingeben oder in einer App bestätigen?",
+   "hilfe": "Wähle pro Zeile eine Antwort.",
+   "erklaerung": "Bei vielen Diensten ist die Zwei-Faktor-Anmeldung nicht automatisch eingeschaltet. Man findet sie meist in den Einstellungen unter «Sicherheit» oder «Anmeldung».",
+   "zeilen": {
+    "alle": [
+     {
+      "id": "buchhaltung-0",
+      "text": "Buchhaltung oder Lohnprogramm"
+     },
+     {
+      "id": "website-1",
+      "text": "Website"
+     },
+     {
+      "id": "cloud-2",
+      "text": "Cloud-Konto (z. B. Microsoft 365 oder Google)"
+     }
+    ],
+    "privat": [
+     {
+      "id": "social-0",
+      "text": "Social Media"
+     },
+     {
+      "id": "online-1",
+      "text": "Online-Shops"
+     },
+     {
+      "id": "cloud-2",
+      "text": "Cloud-Konto (z. B. iCloud oder Google)"
+     }
+    ]
+   },
+   "spalten": [
+    {
+     "id": "s0",
+     "text": "Ja",
+     "punkte": 1
+    },
+    {
+     "id": "s1",
+     "text": "Nein",
+     "punkte": 0
+    },
+    {
+     "id": "s2",
+     "text": "Weiss nicht",
+     "punkte": 0
+    },
+    {
+     "id": "s3",
+     "text": "Nutze ich nicht",
+     "punkte": null
+    }
+   ],
+   "tipp": "Die Zwei-Faktor-Anmeldung überall einschalten, wo es geht."
+  },
+  {
+   "id": "pw4",
+   "bereich": "pw",
+   "typ": "wahl",
+   "nur": [
+    "firma",
+    "verein",
+    "institution"
+   ],
+   "frage": "Gibt es bei euch Zugänge, die mehrere Personen mit demselben Passwort nutzen?",
+   "hilfe": "Zum Beispiel ein gemeinsames Mail-Konto oder der Zugang zur Website.",
+   "erklaerung": "Gemeinsame Logins sind praktisch, aber wenn jemand geht, kennt er das Passwort weiterhin. Und man sieht nicht, wer was gemacht hat.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Nein, alle haben eigene Zugänge",
+     "punkte": 1
+    },
+    {
+     "id": "a2",
+     "text": "Ja, ein paar",
+     "punkte": 0.4
+    },
+    {
+     "id": "a3",
+     "text": "Ja, die meisten",
+     "punkte": 0
+    }
+   ]
+  },
+  {
+   "id": "upd1",
+   "bereich": "upd",
+   "typ": "regler",
+   "gewicht": 1.3,
+   "wenn": {
+    "frage": "geraete",
+    "zeile": "computer",
+    "nicht": "s0"
+   },
+   "frage": {
+    "alle": "Auf eurem Geschäftscomputer erscheint heute die Meldung «Update verfügbar». Wann ist es installiert?",
+    "privat": "Auf deinem Computer erscheint heute die Meldung «Update verfügbar». Wann ist es installiert?"
+   },
+   "hilfe": "Schieb den Regler dorthin, wo es ehrlicherweise passt.",
+   "erklaerung": "Updates schliessen Sicherheitslücken. Sobald ein Update erscheint, ist die Lücke öffentlich bekannt, und Angreifer suchen gezielt nach Geräten, die es noch nicht haben.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Läuft automatisch",
+     "punkte": 1
+    },
+    {
+     "id": "a2",
+     "text": "Noch heute",
+     "punkte": 0.9
+    },
+    {
+     "id": "a3",
+     "text": "Innert einer Woche",
+     "punkte": 0.65
+    },
+    {
+     "id": "a4",
+     "text": "Innert eines Monats",
+     "punkte": 0.3
+    },
+    {
+     "id": "a5",
+     "text": "Wenn es nicht mehr anders geht",
+     "punkte": 0
+    }
+   ]
+  },
+  {
+   "id": "upd2",
+   "bereich": "upd",
+   "typ": "regler",
+   "gewicht": 1.3,
+   "frage": {
+    "alle": "Und auf deinem Handy, mit dem du auch geschäftliche Mails liest oder Kunden anrufst?",
+    "privat": "Und auf deinem Handy?"
+   },
+   "erklaerung": "Auf dem Handy liegen oft E-Mails, Kontakte und die Zwei-Faktor-App. Ein privates Handy, das auch geschäftlich genutzt wird, ist deshalb genauso wichtig wie der Geschäftscomputer.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Läuft automatisch",
+     "punkte": 1
+    },
+    {
+     "id": "a2",
+     "text": "Noch heute",
+     "punkte": 0.9
+    },
+    {
+     "id": "a3",
+     "text": "Innert einer Woche",
+     "punkte": 0.65
+    },
+    {
+     "id": "a4",
+     "text": "Innert eines Monats",
+     "punkte": 0.3
+    },
+    {
+     "id": "a5",
+     "text": "Wenn es nicht mehr anders geht",
+     "punkte": 0
+    }
+   ]
+  },
+  {
+   "id": "upd3",
+   "bereich": "upd",
+   "typ": "wahl",
+   "wenn": {
+    "frage": "geraete",
+    "zeile": "computer",
+    "nicht": "s0"
+   },
+   "frage": {
+    "alle": "Läuft bei euch noch ein Computer mit Windows 10 oder ein älterer Mac, der keine Updates mehr bekommt?",
+    "privat": "Läuft bei dir noch ein Computer mit Windows 10 oder ein älterer Mac, der keine Updates mehr bekommt?"
+   },
+   "erklaerung": "Windows 10 bekommt seit Oktober 2025 keine regulären Sicherheitsupdates mehr. Bei Macs siehst du unter «Über diesen Mac», welche Version läuft. Wenn dort kein Update mehr angeboten wird, ist das Gerät meist zu alt.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Nein",
+     "punkte": 1
+    },
+    {
+     "id": "a2",
+     "text": "Weiss nicht",
+     "punkte": 0.2
+    },
+    {
+     "id": "a3",
+     "text": "Ja, mindestens einer",
+     "punkte": 0
+    }
+   ],
+   "tipp": "Geräte ohne Sicherheitsupdates ersetzen oder vom Netz nehmen."
+  },
+  {
+   "id": "bak1",
+   "bereich": "bak",
+   "typ": "regler",
+   "gewicht": 2,
+   "frage": "Stell dir vor, dein Laptop wird heute gestohlen. Wie viel Arbeit wäre verloren?",
+   "hilfe": "Gemeint sind Dateien, Fotos, Buchhaltung und Mails, die nur auf diesem Gerät liegen.",
+   "erklaerung": "Eine Datensicherung ist eine Kopie deiner Daten an einem anderen Ort. Wichtig: Wenn Dateien in einer Cloud nur synchronisiert werden, sind gelöschte oder verschlüsselte Dateien oft auch dort weg.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Nichts, alles ist gesichert",
+     "punkte": 1
+    },
+    {
+     "id": "a2",
+     "text": "Die Arbeit von heute",
+     "punkte": 0.85
+    },
+    {
+     "id": "a3",
+     "text": "Die Arbeit einer Woche",
+     "punkte": 0.55
+    },
+    {
+     "id": "a4",
+     "text": "Die Arbeit eines Monats",
+     "punkte": 0.25
+    },
+    {
+     "id": "a5",
+     "text": "Alles",
+     "punkte": 0
+    }
+   ]
+  },
+  {
+   "id": "bak2",
+   "bereich": "bak",
+   "typ": "mehrfach",
+   "wertung": "max",
+   "gewicht": 1.5,
+   "frage": "Wo liegt deine Sicherung?",
+   "hilfe": "Kreuz alles an, was zutrifft.",
+   "erklaerung": "Am besten ist eine Kopie, die nicht dauernd mit dem Computer verbunden ist. Ein Erpressungstrojaner verschlüsselt sonst auch die Festplatte, die daneben hängt.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Auf einer Festplatte, die immer angeschlossen ist",
+     "punkte": 0.4
+    },
+    {
+     "id": "a2",
+     "text": "Auf einer Festplatte, die ich danach wieder abziehe",
+     "punkte": 1
+    },
+    {
+     "id": "a3",
+     "text": "Bei einem Cloud-Backup-Dienst",
+     "punkte": 0.85
+    },
+    {
+     "id": "a4",
+     "text": "Auf einem Server oder NAS im Büro oder zu Hause",
+     "punkte": 0.5
+    }
+   ],
+   "keine": "Nirgends oder weiss nicht",
+   "tipp": "Eine Kopie, die nicht dauernd angeschlossen ist: eine Festplatte, die du danach abziehst, oder ein Cloud-Backup-Dienst."
+  },
+  {
+   "id": "bak3",
+   "bereich": "bak",
+   "typ": "wahl",
+   "frage": "Hast du schon einmal eine Datei aus deiner Sicherung zurückgeholt?",
+   "erklaerung": "Viele merken erst im Notfall, dass die Sicherung seit Monaten nicht mehr läuft oder sich nicht öffnen lässt. Ein kurzer Test zweimal im Jahr schafft Gewissheit.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Ja, das hat geklappt",
+     "punkte": 1
+    },
+    {
+     "id": "a2",
+     "text": "Nein, noch nie ausprobiert",
+     "punkte": 0.3
+    },
+    {
+     "id": "a3",
+     "text": "Ja, aber es hat nicht geklappt",
+     "punkte": 0
+    }
+   ],
+   "tipp": "Zweimal im Jahr eine Datei aus der Sicherung zurückholen und prüfen."
+  },
+  {
+   "id": "mail1",
+   "bereich": "mail",
+   "typ": "wahl",
+   "gewicht": 1.3,
+   "frage": "Du bekommst eine E-Mail von deiner Bank: «Ihr Konto wird gesperrt. Bitte bestätigen Sie hier Ihre Daten.» Was tust du?",
+   "erklaerung": "Solche Mails heissen Phishing. Sie sehen täuschend echt aus. Eine Bank fragt nie per Mail oder SMS nach Passwörtern oder Codes.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Ich klicke auf den Link und schaue, was los ist",
+     "punkte": 0
+    },
+    {
+     "id": "a2",
+     "text": "Ich rufe die Nummer an, die in der Mail steht",
+     "punkte": 0.2
+    },
+    {
+     "id": "a3",
+     "text": "Ich lösche sie und öffne bei Bedarf selbst die App der Bank",
+     "punkte": 1
+    }
+   ]
+  },
+  {
+   "id": "mail2",
+   "bereich": "mail",
+   "typ": "wahl",
+   "gewicht": 1.5,
+   "frage": {
+    "alle": "Ein Lieferant schreibt per Mail, er habe eine neue Bankverbindung. Die nächste Rechnung sei dorthin zu zahlen. Was passiert bei euch?",
+    "privat": "Dein Kind schreibt per WhatsApp von einer neuen Nummer: «Handy kaputt, brauche dringend Geld für eine Rechnung.» Was tust du?"
+   },
+   "erklaerung": {
+    "alle": "Das ist eine der teuersten Maschen. Betrüger lesen oft in einem gehackten Mail-Konto mit und schreiben im richtigen Moment. Nur ein Rückruf über die bekannte Nummer bringt Gewissheit.",
+    "privat": "Diese Masche ist sehr verbreitet. Nur ein Anruf auf die alte, bekannte Nummer bringt Gewissheit. Inzwischen werden sogar Stimmen mit KI nachgemacht."
+   },
+   "antworten": [
+    {
+     "id": "a1",
+     "text": {
+      "alle": "Wir zahlen auf die neue Bankverbindung",
+      "privat": "Ich überweise, es eilt ja"
+     },
+     "punkte": 0
+    },
+    {
+     "id": "a2",
+     "text": {
+      "alle": "Wir fragen per Mail zurück",
+      "privat": "Ich schreibe zurück und frage nach"
+     },
+     "punkte": 0.2
+    },
+    {
+     "id": "a3",
+     "text": {
+      "alle": "Wir rufen über die bekannte Nummer an und prüfen",
+      "privat": "Ich rufe auf der alten, bekannten Nummer an"
+     },
+     "punkte": 1
+    }
+   ]
+  },
+  {
+   "id": "mail3",
+   "bereich": "mail",
+   "typ": "skala",
+   "gewicht": 0.6,
+   "frage": "Wie sicher fühlst du dich, eine gefälschte Nachricht zu erkennen?",
+   "hilfe": "Deine ehrliche Einschätzung.",
+   "erklaerung": "Gemeint sind E-Mails, SMS, WhatsApp-Nachrichten und Anrufe, die sich als Bank, Post, Chef oder Familie ausgeben.",
+   "enden": [
+    "Gar nicht sicher",
+    "Sehr sicher"
+   ],
+   "tipp": "Eine kurze Schulung zu Betrugsmaschen gibt Sicherheit, auch für das ganze Team."
+  },
+  {
+   "id": "ger1",
+   "bereich": "ger",
+   "typ": "mehrfach",
+   "gewicht": 1.3,
+   "wenn": {
+    "frage": "geraete",
+    "zeile": "computer",
+    "nicht": "s0"
+   },
+   "frage": {
+    "alle": "Jemand findet einen eurer Laptops im Zug. Was ist darauf eingerichtet?",
+    "privat": "Jemand findet deinen Laptop im Zug. Was ist darauf eingerichtet?"
+   },
+   "hilfe": {
+    "alle": "Kreuz nur an, was auf allen euren Computern und Laptops gilt.",
+    "privat": "Kreuz alles an, was auf deinem Computer oder Laptop eingerichtet ist."
+   },
+   "erklaerung": "Mit Verschlüsselung kann niemand die Daten auslesen, auch nicht, wenn er die Festplatte ausbaut. Mit Ortung und Fernlöschung kannst du ein verlorenes Gerät aus der Ferne löschen.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Sperre mit Passwort, Fingerabdruck oder Gesicht"
+    },
+    {
+     "id": "a2",
+     "text": "Verschlüsselung (FileVault auf dem Mac, BitLocker auf Windows)"
+    },
+    {
+     "id": "a3",
+     "text": "Ortung und Fernlöschung («Wo ist?» bzw. «Mein Gerät finden»)"
+    },
+    {
+     "id": "a4",
+     "text": "Virenschutz aktiv (auf Windows z. B. der Defender)"
+    }
+   ],
+   "keine": "Weiss ich nicht",
+   "tipp": "Sperre, Verschlüsselung, Ortung und Virenschutz auf allen Computern einschalten."
+  },
+  {
+   "id": "ger1h",
+   "bereich": "ger",
+   "typ": "mehrfach",
+   "gewicht": 1.3,
+   "frage": {
+    "alle": "Und wenn jemand dein Handy findet? Was ist darauf eingerichtet?",
+    "privat": "Und wenn jemand dein Handy findet? Was ist darauf eingerichtet?"
+   },
+   "hilfe": "Kreuz alles an, was zutrifft.",
+   "erklaerung": "Ein Handy mit Code ist automatisch verschlüsselt. Ohne Code kommt man an Mails, Fotos und oft auch an die Zwei-Faktor-Codes für andere Konten.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Sperre mit Code (mindestens 6 Ziffern), Fingerabdruck oder Gesicht"
+    },
+    {
+     "id": "a2",
+     "text": "Ortung und Fernlöschung («Wo ist?» bzw. «Mein Gerät finden»)"
+    },
+    {
+     "id": "a3",
+     "text": "Apps nur aus dem offiziellen App Store"
+    },
+    {
+     "id": "a4",
+     "text": "Auf dem Sperrbildschirm sind keine Nachrichteninhalte sichtbar"
+    }
+   ],
+   "keine": "Weiss ich nicht",
+   "tipp": "Code mit mindestens 6 Ziffern, Ortung und Fernlöschung einschalten und Nachrichteninhalte auf dem Sperrbildschirm ausblenden."
+  },
+  {
+   "id": "ger2",
+   "bereich": "ger",
+   "typ": "mehrfach",
+   "nur": [
+    "firma",
+    "verein",
+    "institution"
+   ],
+   "ohnePunkte": true,
+   "frage": "Welche weiteren Geräte hängen bei euch am Internet?",
+   "hilfe": "Diese Frage gibt keine Punkte, sie hilft aber bei der nächsten.",
+   "erklaerung": "Auch Drucker, Kameras und smarte Geräte sind kleine Computer. Sie werden oft vergessen und laufen jahrelang mit dem Passwort ab Werk.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Drucker oder Scanner"
+    },
+    {
+     "id": "a2",
+     "text": "Kameras"
+    },
+    {
+     "id": "a3",
+     "text": "Kassensystem oder Kartenterminal"
+    },
+    {
+     "id": "a4",
+     "text": "Smarte Geräte (Licht, Heizung, Zutritt)"
+    },
+    {
+     "id": "a5",
+     "text": "NAS oder Server"
+    }
+   ],
+   "keine": "Keine davon"
+  },
+  {
+   "id": "ger3",
+   "bereich": "ger",
+   "typ": "knoepfe",
+   "nur": [
+    "firma",
+    "verein",
+    "institution"
+   ],
+   "wenn": {
+    "frage": "ger2",
+    "auswahl": true
+   },
+   "frage": "Wurde bei diesen Geräten das Passwort geändert, das ab Werk eingestellt war?",
+   "erklaerung": "Die Passwörter ab Werk sind oft im Internet zu finden, zum Beispiel «admin» oder «1234». Damit kann jeder im Netzwerk die Geräte übernehmen.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Ja, überall",
+     "punkte": 1
+    },
+    {
+     "id": "a2",
+     "text": "Teilweise",
+     "punkte": 0.5
+    },
+    {
+     "id": "a3",
+     "text": "Nein",
+     "punkte": 0
+    },
+    {
+     "id": "a4",
+     "text": "Weiss nicht",
+     "punkte": 0
+    }
+   ]
+  },
+  {
+   "id": "net1",
+   "bereich": "net",
+   "typ": "wahl",
+   "gewicht": 1.5,
+   "frage": "Dein Router hat ein Passwort für die Einstellungen. Ist das noch das vom Aufkleber?",
+   "erklaerung": "Gemeint ist nicht das WLAN-Passwort, sondern das Passwort, mit dem man die Einstellungen des Routers ändert. Wer es kennt, kann zum Beispiel den ganzen Internetverkehr umleiten.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Nein, ich habe es geändert",
+     "punkte": 1
+    },
+    {
+     "id": "a2",
+     "text": "Ja, das ist noch das vom Aufkleber",
+     "punkte": 0.2
+    },
+    {
+     "id": "a3",
+     "text": "Weiss ich nicht",
+     "punkte": 0
+    }
+   ],
+   "tipp": "Das Passwort für die Router-Einstellungen ändern."
+  },
+  {
+   "id": "net2",
+   "bereich": "net",
+   "typ": "wahl",
+   "frage": "Besuch fragt nach dem WLAN-Passwort. Was gibst du heraus?",
+   "erklaerung": "Ein Gäste-WLAN ist ein eigenes Netz für Besuch. Gäste kommen ins Internet, sehen aber deine Computer, Drucker und Daten nicht.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Das Passwort von unserem normalen WLAN",
+     "punkte": 0
+    },
+    {
+     "id": "a2",
+     "text": "Das Passwort vom Gäste-WLAN",
+     "punkte": 1
+    },
+    {
+     "id": "a3",
+     "text": "Keines, Besuch bekommt kein WLAN",
+     "punkte": 0.8
+    }
+   ],
+   "tipp": "Ein Gäste-WLAN einrichten und nur dieses herausgeben."
+  },
+  {
+   "id": "web1",
+   "typ": "karten",
+   "frage": "Hast du eine eigene Website?",
+   "erklaerung": "Auch eine kleine Website kann gehackt werden, zum Beispiel um Spam zu verschicken oder Besucher auf gefälschte Seiten umzuleiten. Wie sie gebaut wurde, musst du dafür nicht wissen.",
+   "antworten": [
+    {
+     "id": "ja",
+     "text": "Ja",
+     "punkte": null,
+     "icon": "web"
+    },
+    {
+     "id": "nein",
+     "text": "Nein",
+     "punkte": null,
+     "icon": "none"
+    }
+   ],
+   "etikett": "Website"
+  },
+  {
+   "id": "web2",
+   "bereich": "web",
+   "typ": "wahl",
+   "gewicht": 1.5,
+   "wenn": {
+    "frage": "web1",
+    "gleich": "ja"
+   },
+   "frage": "Wer kümmert sich um Updates und Sicherungen deiner Website?",
+   "erklaerung": "Websites bestehen aus Software, die wie ein Computer regelmässig Updates braucht. Bei WordPress sind das zum Beispiel das System selbst, die Plugins und das Theme.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Eine Fachperson mit Wartungsvertrag",
+     "punkte": 1
+    },
+    {
+     "id": "a2",
+     "text": "Ich selbst, regelmässig",
+     "punkte": 0.75
+    },
+    {
+     "id": "a3",
+     "text": "Ich selbst, wenn ich daran denke",
+     "punkte": 0.35
+    },
+    {
+     "id": "a4",
+     "text": "Niemand so richtig, oder ich weiss es nicht",
+     "punkte": 0
+    }
+   ]
+  },
+  {
+   "id": "web3",
+   "bereich": "web",
+   "typ": "regler",
+   "wenn": {
+    "frage": "web1",
+    "gleich": "ja"
+   },
+   "frage": "Wann wurde an deiner Website zuletzt etwas aktualisiert?",
+   "hilfe": "Gemeint sind technische Updates, nicht neue Texte oder Bilder.",
+   "erklaerung": "Wenn du es nicht weisst, frag die Person, die die Website gebaut hat. Oder wähle ganz rechts «Weiss nicht».",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Diesen Monat",
+     "punkte": 1
+    },
+    {
+     "id": "a2",
+     "text": "In den letzten sechs Monaten",
+     "punkte": 0.6
+    },
+    {
+     "id": "a3",
+     "text": "Vor über einem Jahr",
+     "punkte": 0.1
+    },
+    {
+     "id": "a4",
+     "text": "Weiss nicht",
+     "punkte": 0
+    }
+   ],
+   "tipp": "Mindestens einmal im Monat Updates einspielen."
+  },
+  {
+   "id": "not1",
+   "bereich": "not",
+   "typ": "wahl",
+   "gewicht": 1.3,
+   "frage": "Montagmorgen: Alle Dateien sind gesperrt, auf dem Bildschirm steht eine Lösegeldforderung. Wen rufst du als Erstes an?",
+   "erklaerung": "Das ist ein Erpressungstrojaner, auch Ransomware genannt. In den ersten Minuten zählt jeder Schritt: Gerät vom Netz trennen, nicht ausschalten, und Hilfe holen.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Ich weiss genau wen, die Nummer habe ich",
+     "punkte": 1
+    },
+    {
+     "id": "a2",
+     "text": "Ich müsste zuerst suchen",
+     "punkte": 0.4
+    },
+    {
+     "id": "a3",
+     "text": "Keine Ahnung",
+     "punkte": 0
+    }
+   ],
+   "tipp": "Die Nummer deiner IT-Hilfe für den Notfall bereit haben."
+  },
+  {
+   "id": "not2",
+   "bereich": "not",
+   "typ": "knoepfe",
+   "gewicht": 1.3,
+   "frage": "Gibt es einen ausgedruckten Notfallplan mit den wichtigsten Nummern und Schritten?",
+   "erklaerung": "Ausgedruckt, weil im Notfall vielleicht kein Computer funktioniert. Eine Seite reicht: wen anrufen, was tun, wo die Sicherungen und Ersatzcodes liegen.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Ja",
+     "punkte": 1
+    },
+    {
+     "id": "a2",
+     "text": "Teilweise",
+     "punkte": 0.5
+    },
+    {
+     "id": "a3",
+     "text": "Nein",
+     "punkte": 0
+    }
+   ],
+   "tipp": "Einen einseitigen Notfallplan schreiben und ausdrucken."
+  },
+  {
+   "id": "not3",
+   "bereich": "not",
+   "typ": "knoepfe",
+   "nur": [
+    "firma",
+    "institution"
+   ],
+   "gewicht": 0.7,
+   "frage": "Habt ihr eine Versicherung, die Schäden durch Cyberangriffe deckt?",
+   "erklaerung": "Eine Cyber-Versicherung zahlt zum Beispiel für die Wiederherstellung, Betriebsausfall oder Rechtsberatung. Manche Betriebshaftpflicht enthält einen kleinen Teil davon.",
+   "antworten": [
+    {
+     "id": "a1",
+     "text": "Ja",
+     "punkte": 1
+    },
+    {
+     "id": "a2",
+     "text": "Nein",
+     "punkte": 0
+    },
+    {
+     "id": "a3",
+     "text": "Weiss nicht",
+     "punkte": 0
+    }
+   ],
+   "tipp": "Prüfen, ob eine Cyber-Versicherung sinnvoll ist."
+  }
+ ]
+}

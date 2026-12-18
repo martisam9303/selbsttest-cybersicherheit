@@ -1,0 +1,201 @@
+<?php
+/**
+ * Plugin Name: Selbsttest Cybersicherheit
+ * Description: Selbsttest «Wie sicher sind deine Daten?» mit Ampel, anonymer Statistik, Bericht per E-Mail und interner Auswertung. Einbinden mit dem Shortcode [sicherheitscheck].
+ * Version: 1.1.0
+ * Author: Sam Marti
+ * Requires at least: 6.0
+ * Requires PHP: 7.4
+ * Text Domain: sicherheitscheck
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'SC_VERSION', '1.1.0' );
+define( 'SC_GITHUB', 'https://github.com/martisam9303/selbsttest-cybersicherheit/' );
+define( 'SC_FILE', __FILE__ );
+define( 'SC_DIR', plugin_dir_path( __FILE__ ) );
+define( 'SC_URL', plugin_dir_url( __FILE__ ) );
+
+require_once SC_DIR . 'includes/daten.php';
+require_once SC_DIR . 'includes/rest.php';
+require_once SC_DIR . 'includes/mail.php';
+require_once SC_DIR . 'includes/cron.php';
+require_once SC_DIR . 'includes/admin.php';
+require_once SC_DIR . 'includes/texte-editor.php';
+
+/* Updates direkt von GitHub: WordPress zeigt neue Versionen wie bei anderen Plugins an. */
+if ( is_admin() || wp_doing_cron() ) {
+	require_once SC_DIR . 'vendor/plugin-update-checker/plugin-update-checker.php';
+	$sc_updates = \YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker( SC_GITHUB, __FILE__, 'sicherheitscheck' );
+	$sc_updates->getVcsApi()->enableReleaseAssets();
+}
+
+/* ---------------------------------------------------------------
+ * Aktivieren / Deaktivieren
+ * ------------------------------------------------------------- */
+register_activation_hook( __FILE__, 'sc_aktivieren' );
+register_deactivation_hook( __FILE__, 'sc_deaktivieren' );
+
+function sc_aktivieren() {
+	sc_tabellen_anlegen();
+	sc_texte(); // übernimmt beim ersten Mal die Ausgangsfassung aus texte.json
+	if ( ! get_option( 'sc_einstellungen' ) ) {
+		add_option( 'sc_einstellungen', sc_standard_einstellungen() );
+	}
+	if ( ! wp_next_scheduled( 'sc_stuendlich' ) ) {
+		wp_schedule_event( time() + 300, 'hourly', 'sc_stuendlich' );
+	}
+}
+
+function sc_deaktivieren() {
+	wp_clear_scheduled_hook( 'sc_stuendlich' );
+}
+
+function sc_tabellen_anlegen() {
+	global $wpdb;
+	require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+	$c  = $wpdb->get_charset_collate();
+	$t1 = $wpdb->prefix . 'sc_teilnahmen';
+	$t2 = $wpdb->prefix . 'sc_kontakte';
+	$bereiche = '';
+	foreach ( sc_bereich_ids() as $id ) {
+		$bereiche .= "a_$id tinyint unsigned NULL,\n";
+	}
+	dbDelta( "CREATE TABLE $t1 (
+		id bigint unsigned NOT NULL AUTO_INCREMENT,
+		erstellt datetime NOT NULL,
+		gruppe varchar(20) NOT NULL DEFAULT '',
+		computer tinyint NULL,
+		tablets tinyint NULL,
+		handys tinyint NULL,
+		total tinyint unsigned NOT NULL DEFAULT 0,
+		version smallint unsigned NOT NULL DEFAULT 1,
+		$bereiche
+		antworten text NULL,
+		PRIMARY KEY  (id),
+		KEY erstellt (erstellt),
+		KEY gruppe (gruppe)
+	) $c;" );
+	dbDelta( "CREATE TABLE $t2 (
+		id bigint unsigned NOT NULL AUTO_INCREMENT,
+		erstellt datetime NOT NULL,
+		name varchar(120) NOT NULL DEFAULT '',
+		email varchar(190) NOT NULL DEFAULT '',
+		organisation varchar(160) NOT NULL DEFAULT '',
+		gruppe varchar(20) NOT NULL DEFAULT '',
+		geraete varchar(60) NOT NULL DEFAULT '',
+		total tinyint unsigned NOT NULL DEFAULT 0,
+		bereiche text NULL,
+		checklisten varchar(120) NOT NULL DEFAULT '',
+		mail_ok tinyint NOT NULL DEFAULT 0,
+		PRIMARY KEY  (id),
+		KEY erstellt (erstellt)
+	) $c;" );
+	update_option( 'sc_db_version', SC_VERSION );
+}
+
+/* ---------------------------------------------------------------
+ * Einstellungen
+ * ------------------------------------------------------------- */
+function sc_standard_einstellungen() {
+	return array(
+		'telefon'          => '+41 76 831 32 28',
+		'kontakt_mail'     => '',
+		'kontakt_link'     => 'https://martisam.ch/kontakt/',
+		'datenschutz_link' => 'https://martisam.ch/datenschutzerklaerung/',
+		'antwort_adresse'  => '',
+		'absender_name'    => 'Sam Marti',
+		'zusammenfassung_an' => '',
+		'zusammenfassung_tag' => 1,
+		'zusammenfassung_stunde' => 8,
+		'zusammenfassung_intervall' => 1,
+		'aufbewahrung_monate' => 12,
+		'akzent'      => '#c8371e',
+		'rot'         => '#d23a2a',
+		'gelb'        => '#e2a300',
+		'gruen'       => '#2f8a4e',
+		'hintergrund' => '#e7e4df',
+		'karte'       => '#ffffff',
+		'text'        => '#141210',
+		'text_leise'  => '#5d5750',
+		'linie'       => '#d3cec6',
+		'schrift'     => 'inherit',
+		'rundung'     => 18,
+		'knopf_rundung' => 999,
+		'daten_loeschen' => 0,
+	);
+}
+
+function sc_einstellung( $key = null ) {
+	$e = wp_parse_args( (array) get_option( 'sc_einstellungen', array() ), sc_standard_einstellungen() );
+	return null === $key ? $e : ( $e[ $key ] ?? null );
+}
+
+/* ---------------------------------------------------------------
+ * Shortcode [sicherheitscheck]
+ * ------------------------------------------------------------- */
+add_shortcode( 'sicherheitscheck', 'sc_shortcode' );
+
+function sc_shortcode() {
+	$daten = sc_texte();
+	if ( is_wp_error( $daten ) ) {
+		return current_user_can( 'manage_options' )
+			? '<p><strong>Selbsttest:</strong> ' . esc_html( $daten->get_error_message() ) . '</p>'
+			: '';
+	}
+	$e = sc_einstellung();
+
+	wp_enqueue_style( 'sicherheitscheck', SC_URL . 'assets/check.css', array(), SC_VERSION );
+	$vars = sprintf(
+		'#sc{--sc-akzent:%1$s;--sc-rot:%2$s;--sc-gelb:%3$s;--sc-gruen:%4$s;--sc-hintergrund:%5$s;--sc-karte:%6$s;--sc-text:%7$s;--sc-text-leise:%8$s;--sc-linie:%9$s;--sc-schrift:%10$s;--sc-rundung:%11$dpx;--sc-knopf-rundung:%12$dpx}',
+		sanitize_hex_color( $e['akzent'] ), sanitize_hex_color( $e['rot'] ), sanitize_hex_color( $e['gelb'] ), sanitize_hex_color( $e['gruen'] ),
+		sanitize_hex_color( $e['hintergrund'] ), sanitize_hex_color( $e['karte'] ), sanitize_hex_color( $e['text'] ), sanitize_hex_color( $e['text_leise'] ),
+		sanitize_hex_color( $e['linie'] ), sc_schrift_bereinigen( $e['schrift'] ), (int) $e['rundung'], (int) $e['knopf_rundung']
+	);
+	wp_add_inline_style( 'sicherheitscheck', $vars );
+
+	wp_enqueue_script( 'sicherheitscheck', SC_URL . 'assets/check.js', array(), SC_VERSION, true );
+	$cfg = array(
+		'rest'    => esc_url_raw( rest_url( 'sicherheitscheck/v1/' ) ),
+		'daten'   => $daten,
+		'kontakt' => array(
+			'telefon'     => $e['telefon'],
+			'mail'        => $e['kontakt_mail'],
+			'link'        => $e['kontakt_link'],
+			'datenschutz' => $e['datenschutz_link'],
+		),
+	);
+	wp_add_inline_script( 'sicherheitscheck', 'window.SC_CFG=' . wp_json_encode( $cfg, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ) . ';', 'before' );
+
+	ob_start();
+	?>
+<div id="sc">
+<section class="wrap stage" id="quiz">
+	<div class="side">
+		<span class="tag" id="t-kicker"></span>
+		<h2 class="h1" id="t-titel"></h2>
+		<p class="sub" id="t-untertitel"></p>
+		<p id="t-intro"></p>
+		<div class="light" aria-hidden="true"><i class="r on"></i><i class="y"></i><i class="g"></i></div>
+		<p class="small" id="t-anonym"></p>
+	</div>
+	<div class="card" id="qcard" aria-live="polite"></div>
+</section>
+<section class="wrap" id="result"></section>
+<section class="wrap" id="stats"></section>
+<noscript><p>Für den Selbsttest muss JavaScript eingeschaltet sein.</p></noscript>
+</div>
+	<?php
+	return ob_get_clean();
+}
+
+function sc_schrift_bereinigen( $s ) {
+	$s = trim( (string) $s );
+	if ( '' === $s ) {
+		return 'inherit';
+	}
+	return preg_replace( '/[^a-zA-Z0-9 ,"\'\-]/', '', $s );
+}

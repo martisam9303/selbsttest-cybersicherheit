@@ -1,0 +1,39 @@
+Selbsttest Cybersicherheit – WordPress-Plugin
+==============================================
+
+INSTALLIEREN
+1. WordPress > Plugins > Neues Plugin hinzufügen > Plugin hochladen.
+2. Die ZIP-Datei wählen, installieren und aktivieren.
+3. Unter «Selbsttest > Einstellungen» die Adressen eintragen und speichern.
+4. Eine Seite anlegen und den Shortcode [sicherheitscheck] einfügen
+   (in Thrive Architect mit dem Element «Shortcode»).
+
+WO WAS IST
+- Selbsttest > Statistik: alle Teilnahmen, filtern (auch nach Fragebogen-Version), sortieren, Antworten pro Frage, CSV-Export
+- Selbsttest > Kontakte: Personen, die den Bericht angefordert haben, CSV-Export
+- Selbsttest > Fragen und Texte: Fragen, Antworten, Punkte, Bereiche, Checklisten und alle Texte bearbeiten,
+  frühere Fassungen wiederherstellen, Sicherung als Datei
+- Selbsttest > Einstellungen: Kontakt, E-Mails, Zusammenfassung, Farben, Aufbewahrung, Test-Knöpfe
+
+TEXTE UND FRAGEN
+Die Texte liegen in der WordPress-Datenbank. Plugin-Updates überschreiben sie nicht.
+Die Datei texte.json im Plugin ist nur die Ausgangsfassung beim ersten Aktivieren.
+Bringt ein Update neue Standardtexte mit, erscheint ein Hinweis im Backend, und du
+entscheidest selbst, ob du sie übernimmst.
+Jede gespeicherte Änderung erhöht die Fragebogen-Version. Jede Teilnahme merkt sich
+ihre Version, damit die Statistik vergleichbar bleibt. Antworten werden über feste
+Kennungen gezählt. Gelöschte Fragen und Antworten bleiben im Archiv und in der Statistik.
+
+UPDATES
+Neue Versionen kommen von GitHub (github.com/martisam9303/selbsttest-cybersicherheit)
+und erscheinen in WordPress unter «Plugins» wie bei anderen Plugins.
+
+GUT ZU WISSEN
+- Der Versand läuft über wp_mail, also über FluentSMTP.
+- Die Zusammenfassung und das Löschen alter Kontakte laufen über WP-Cron.
+  WP-Cron startet, wenn jemand die Website besucht. Die Zusammenfassung kann
+  deshalb etwas später kommen als eingestellt.
+- Ein Caching-Plugin darf die Adressen unter /wp-json/sicherheitscheck/
+  nicht zwischenspeichern (normalerweise ist das ohnehin so).
+- IP-Adressen werden nicht gespeichert. Für den Schutz vor Missbrauch wird
+  ein verschlüsselter Wert höchstens eine Stunde zwischengespeichert.

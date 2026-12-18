@@ -30,7 +30,7 @@ require_once SC_DIR . 'includes/texte-editor.php';
 if ( is_admin() || wp_doing_cron() ) {
 	require_once SC_DIR . 'vendor/plugin-update-checker/plugin-update-checker.php';
 	$sc_updates = \YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker( SC_GITHUB, __FILE__, 'sicherheitscheck' );
-	$sc_updates->setBranch( 'main' ); // neue Versionen: Versionsnummer oben in dieser Datei erhöhen und als Tag (z. B. v1.2.0) hochladen
+	$sc_updates->setBranch( 'main' ); // Neue Version: Versionsnummer oben in dieser Datei erhöhen und auf main hochladen. WordPress meldet dann das Update.
 }
 
 /* ---------------------------------------------------------------

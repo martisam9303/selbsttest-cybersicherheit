@@ -19,8 +19,20 @@ add_action( 'admin_init', function () {
 		sc_tabellen_anlegen();
 		// Alte Standard-Akzentfarbe durch das Orange von martisam.ch ersetzen (nur wenn nie geändert)
 		$e = get_option( 'sc_einstellungen' );
-		if ( is_array( $e ) && ( $e['akzent'] ?? '' ) === '#c8371e' ) {
-			$e['akzent'] = '#e8742a';
+		// Alte Standardfarben auf das ruhigere Design umstellen (nur Werte, die nie geändert wurden)
+		$neu = array(
+			'akzent'      => array( '#c8371e', '#e8742a' ),
+			'hintergrund' => array( '#e7e4df', '#f2f3f3' ),
+			'text'        => array( '#141210', '#1d2124' ),
+			'text_leise'  => array( '#5d5750', '#5d6266' ),
+			'linie'       => array( '#d3cec6', '#dfe2e3' ),
+		);
+		if ( is_array( $e ) ) {
+			foreach ( $neu as $k => $w ) {
+				if ( ( $e[ $k ] ?? '' ) === $w[0] ) {
+					$e[ $k ] = $w[1];
+				}
+			}
 			update_option( 'sc_einstellungen', $e );
 		}
 	}

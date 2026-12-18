@@ -98,6 +98,15 @@ function sc_rest_bericht( WP_REST_Request $req ) {
 		return new WP_Error( 'sc_daten', 'Keine Checkliste gewählt.', array( 'status' => 400 ) );
 	}
 
+	// Persönlicher Link zum Bericht: Seite des Tests (nur eigene Website) + lange Zufallskennung
+	$seite = esc_url_raw( (string) ( $p['seite'] ?? '' ) );
+	if ( ! $seite || wp_parse_url( $seite, PHP_URL_HOST ) !== wp_parse_url( home_url(), PHP_URL_HOST ) ) {
+		$seite = home_url( '/' );
+	}
+	$seite = strtok( $seite, '?#' );
+	$token = strtolower( wp_generate_password( 32, false, false ) );
+	$link  = add_query_arg( 'bericht', $token, $seite );
+
 	global $wpdb;
 	$wpdb->insert( $wpdb->prefix . 'sc_kontakte', array(
 		'erstellt'     => current_time( 'mysql' ),
@@ -109,15 +118,17 @@ function sc_rest_bericht( WP_REST_Request $req ) {
 		'total'        => $total,
 		'bereiche'     => wp_json_encode( $areas ),
 		'checklisten'  => implode( ',', $listen ),
+		'token'        => $token,
+		'seite'        => mb_substr( $seite, 0, 255 ),
 	) );
 	$kid = (int) $wpdb->insert_id;
 
-	$ok = sc_bericht_senden( $name, $email, $gruppe, $total, $areas, $listen );
+	$ok = sc_bericht_senden( $name, $email, $gruppe, $total, $areas, $listen, $link );
 	if ( $kid ) {
 		$wpdb->update( $wpdb->prefix . 'sc_kontakte', array( 'mail_ok' => $ok ? 1 : 0 ), array( 'id' => $kid ) );
 	}
 	if ( ! $ok ) {
 		return new WP_Error( 'sc_mail', 'Das E-Mail konnte nicht verschickt werden.', array( 'status' => 500 ) );
 	}
-	return rest_ensure_response( array( 'ok' => true ) );
+	return rest_ensure_response( array( 'ok' => true, 'link' => $link ) );
 }

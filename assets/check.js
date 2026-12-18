@@ -15,7 +15,7 @@ const Q=(D.fragen||[]).filter(q=>!q.archiviert).map(q=>q.wenn?Object.assign({},q
 const SPEICHER={
  async ergebnis(d){try{const r=await fetch(CFG.rest+'teilnahme',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});return r.ok}catch(e){return false}},
  async statistik(){try{const c=new AbortController();const t=setTimeout(()=>c.abort(),10000);const r=await fetch(CFG.rest+'statistik',{signal:c.signal});clearTimeout(t);return r.ok?await r.json():null}catch(e){return null}},
- async kontakt(d){try{const r=await fetch(CFG.rest+'bericht',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});return r.ok}catch(e){return false}}
+ async kontakt(d){try{const r=await fetch(CFG.rest+'bericht',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)return false;const j=await r.json().catch(()=>({}));return j&&j.ok?j:false}catch(e){return false}}
 };
 const ICON={
  firma:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>',
@@ -160,7 +160,7 @@ async function showResult(){
 function choiceLabel(id){if(id===S.worst)return TEXT.wahlSchwach;if(id===S.easy)return TEXT.wahlLeicht;return TEXT.ampel[lamp(S.r.areas[id])]}
 function renderOffer(){
  const O=$('offer');if(!O)return;
- if(S.unlocked){O.innerHTML=`<span class="tag">${esc(TEXT.angebotTag)}</span><h2>${esc(TEXT.angebotTitel)}</h2><p>${esc(fill(TEXT.gesendet,{mail:S.mailTo||''}))}</p>${S.unlocked.map(id=>{const a=area(id);return `<h3>${esc(a.name)}</h3><ol class="check">${a.checkliste.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`}).join('')}<button class="btn ghost" id="copy">${esc(TEXT.kopieren)}</button> <span class="small" id="cpd"></span>`;return}
+ if(S.unlocked){O.innerHTML=`<span class="tag">${esc(TEXT.angebotTag)}</span><h2>${esc(TEXT.angebotTitel)}</h2><p>${esc(fill(TEXT.gesendet,{mail:S.mailTo||''}))}</p>${S.link?`<p><a class="btn acc" href="${esc(S.link)}">${esc(TEXT.berichtLink||'Bericht öffnen')}</a></p>`:''}`;return}
  O.innerHTML=`<span class="tag">${esc(TEXT.angebotTag)}</span><h2>${esc(TEXT.angebotTitel)}</h2><p>${esc(TEXT.angebotText)}</p>
  <div class="pick" role="group">${S.choices.map(id=>{const a=area(id),on=S.picks.includes(id),l=lamp(S.r.areas[id]);return `<button class="opt" type="button" data-p="${id}" role="checkbox" aria-checked="${on}"><span class="box">${on?'✓':''}</span><span class="dot ${l}" style="width:14px;height:14px;flex:none;margin:0"></span><span><b>${esc(a.name)}</b><br><span class="small">${esc(choiceLabel(id))}</span></span></button>`}).join('')}</div>
  <form id="cf" novalidate><label class="f" for="cn">${esc(TEXT.feldName)}</label><input class="t" id="cn" autocomplete="name"><label class="f" for="ce">${esc(TEXT.feldMail)}</label><input class="t" id="ce" type="email" autocomplete="email"><label class="f" for="co">${esc(TEXT.feldOrg)}</label><input class="t" id="co" autocomplete="organization">
@@ -179,10 +179,10 @@ $('result').addEventListener('submit',async e=>{
  if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){$('cerr').textContent=TEXT.fehlerFelder;return}
  if(!$('cc').checked){$('cerr').textContent=TEXT.fehlerOk;return}
  const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;$('cerr').textContent='';
- const ok=await SPEICHER.kontakt({name:n,email:m,organisation:o,gruppe:grp(),geraete:isObj(S.a.geraete)?S.a.geraete:null,total:S.r.total,areas:S.r.areas,checklisten:S.picks,website:$('cw').value});
+ const ok=await SPEICHER.kontakt({name:n,email:m,organisation:o,gruppe:grp(),geraete:isObj(S.a.geraete)?S.a.geraete:null,total:S.r.total,areas:S.r.areas,checklisten:S.picks,website:$('cw').value,seite:location.origin+location.pathname});
  btn.disabled=false;
  if(!ok){$('cerr').textContent=TEXT.fehlerSenden;return}
- S.unlocked=S.picks.slice();S.mailTo=m;renderOffer();
+ S.unlocked=S.picks.slice();S.mailTo=m;S.link=(ok.link&&/^https?:\/\//.test(ok.link))?ok.link:'';renderOffer();
 });
 
 /* ---------- Gesamtstatistik ---------- */

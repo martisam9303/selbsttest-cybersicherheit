@@ -143,6 +143,7 @@ function sc_seite_einstellungen() {
 		<h2>Testen</h2>
 		<p>
 			<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=sc_test_bericht' ), 'sc_test' ) ); ?>">Testbericht an die Zusammenfassungs-Adresse senden</a>
+			<a class="button" target="_blank" href="<?php echo esc_url( add_query_arg( 'bericht', 'vorschau', sc_test_seite() ) ); ?>">Berichtsseite mit Beispieldaten ansehen</a>
 			<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=sc_test_zusammenfassung' ), 'sc_test' ) ); ?>">Zusammenfassung der letzten 30 Tage jetzt senden</a>
 		</p>
 	</div>
@@ -173,10 +174,8 @@ add_action( 'admin_post_sc_test_bericht', function () {
 	$ok = false;
 	if ( $an ) {
 		$areas = array();
-		foreach ( sc_bereich_ids() as $i => $id ) {
-			$areas[ $id ] = array( 30, 55, 80, 40, 90, 65, 20, 70 )[ $i % 8 ];
-		}
-		$ok = sc_bericht_senden( 'Test', $an, 'firma', 58, $areas, array_slice( sc_bereich_ids(), 0, 2 ) );
+		$bsp = sc_bericht_beispiel();
+		$ok  = sc_bericht_senden( $bsp['name'], $an, 'firma', $bsp['total'], json_decode( $bsp['bereiche'], true ), explode( ',', $bsp['checklisten'] ), add_query_arg( 'bericht', 'vorschau', sc_test_seite() ) );
 	}
 	wp_safe_redirect( admin_url( 'admin.php?page=sc-einstellungen&sc_msg=' . ( $ok ? 'test_ok' : 'test_fehl' ) ) );
 	exit;
@@ -540,7 +539,7 @@ function sc_seite_kontakte() {
 		<?php else : ?>
 		<div style="overflow-x:auto">
 		<table class="widefat striped">
-			<thead><tr><th>Datum</th><th>Name</th><th>E-Mail</th><th>Organisation</th><th>Gruppe</th><th>Geräte</th><th>Gesamt</th><th>Checklisten</th><th>Mail</th><th></th></tr></thead>
+			<thead><tr><th>Datum</th><th>Name</th><th>E-Mail</th><th>Organisation</th><th>Gruppe</th><th>Geräte</th><th>Gesamt</th><th>Checklisten</th><th>Mail</th><th>Bericht</th><th></th></tr></thead>
 			<tbody>
 			<?php foreach ( $rows as $r ) : ?>
 				<?php
@@ -562,6 +561,7 @@ function sc_seite_kontakte() {
 					<td style="font-weight:700;color:<?php echo esc_attr( sc_farbe( $r['total'] ) ); ?>"><?php echo (int) $r['total']; ?></td>
 					<td><?php echo esc_html( implode( ', ', $listen ) ); ?></td>
 					<td><?php echo $r['mail_ok'] ? '✓' : '<span style="color:#d23a2a">nicht zugestellt</span>'; ?></td>
+					<td><?php if ( ! empty( $r['token'] ) ) : ?><a target="_blank" href="<?php echo esc_url( add_query_arg( 'bericht', $r['token'], $r['seite'] ?: sc_test_seite() ) ); ?>">ansehen</a><?php endif; ?></td>
 					<td><a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=sc_kontakt_loeschen&id=' . (int) $r['id'] ), 'sc_loeschen_' . (int) $r['id'] ) ); ?>" onclick="return confirm('Diesen Kontakt löschen?')">Löschen</a></td>
 				</tr>
 			<?php endforeach; ?>

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Selbsttest Cybersicherheit
  * Description: Selbsttest «Wie sicher sind deine Daten?» mit Ampel, anonymer Statistik, Bericht per E-Mail und interner Auswertung. Einbinden mit dem Shortcode [sicherheitscheck].
- * Version: 1.1.1
+ * Version: 1.2.0
  * Author: Sam Marti
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SC_VERSION', '1.1.1' );
+define( 'SC_VERSION', '1.2.0' );
 define( 'SC_GITHUB', 'https://github.com/martisam9303/selbsttest-cybersicherheit/' );
 define( 'SC_FILE', __FILE__ );
 define( 'SC_DIR', plugin_dir_path( __FILE__ ) );
@@ -25,6 +25,7 @@ require_once SC_DIR . 'includes/mail.php';
 require_once SC_DIR . 'includes/cron.php';
 require_once SC_DIR . 'includes/admin.php';
 require_once SC_DIR . 'includes/texte-editor.php';
+require_once SC_DIR . 'includes/bericht.php';
 
 /* Updates direkt von GitHub: WordPress zeigt neue Versionen wie bei anderen Plugins an. */
 if ( is_admin() || wp_doing_cron() ) {
@@ -91,8 +92,11 @@ function sc_tabellen_anlegen() {
 		bereiche text NULL,
 		checklisten varchar(120) NOT NULL DEFAULT '',
 		mail_ok tinyint NOT NULL DEFAULT 0,
+		token varchar(40) NOT NULL DEFAULT '',
+		seite varchar(255) NOT NULL DEFAULT '',
 		PRIMARY KEY  (id),
-		KEY erstellt (erstellt)
+		KEY erstellt (erstellt),
+		KEY token (token)
 	) $c;" );
 	update_option( 'sc_db_version', SC_VERSION );
 }
@@ -141,6 +145,7 @@ add_shortcode( 'sicherheitscheck', 'sc_shortcode' );
 
 function sc_shortcode() {
 	$daten = sc_texte();
+	$bericht = isset( $_GET['bericht'] ) ? sanitize_key( wp_unslash( $_GET['bericht'] ) ) : ''; // phpcs:ignore
 	if ( is_wp_error( $daten ) ) {
 		return current_user_can( 'manage_options' )
 			? '<p><strong>Selbsttest:</strong> ' . esc_html( $daten->get_error_message() ) . '</p>'
@@ -169,6 +174,10 @@ function sc_shortcode() {
 		),
 	);
 	wp_add_inline_script( 'sicherheitscheck', 'window.SC_CFG=' . wp_json_encode( $cfg, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ) . ';', 'before' );
+
+	if ( $bericht ) {
+		return sc_bericht_seite( $bericht );
+	}
 
 	ob_start();
 	?>

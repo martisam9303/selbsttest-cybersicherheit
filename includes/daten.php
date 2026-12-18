@@ -54,13 +54,51 @@ function sc_texte() {
 		}
 		$d = $ok;
 	}
-	return $cache = $d;
+	return $cache = sc_texte_ergaenzen( $d );
 }
 
 /**
  * Speichert neue Texte: prüft sie, legt die alte Fassung im Verlauf ab, erhöht die Fragebogen-Version.
  * Gibt true oder WP_Error zurück.
  */
+/**
+ * Ergänzt fehlende allgemeine Texte aus der Ausgangsfassung (z. B. nach einem Update).
+ * Ändert nichts, was du selbst geschrieben hast. Ausnahme: alte Standardtexte, die ersetzt wurden.
+ */
+function sc_texte_ergaenzen( $d ) {
+	$std = sc_texte_standard();
+	if ( is_wp_error( $std ) || empty( $std['text'] ) ) {
+		return $d;
+	}
+	$ersetzt = array(
+		'mail.einleitung' => 'Danke, dass du den Selbsttest gemacht hast. Hier ist dein Ergebnis mit den Checklisten, die du gewählt hast.',
+		'mail.ampelTitel' => 'Deine Ampel pro Bereich',
+		'mail.gesamt'     => 'Gesamtscore: {punkte} von 100 Punkten',
+		'gesendet'        => 'Danke! Bericht und Checklisten sind unterwegs zu {mail}. Hier sind die Checklisten schon mal:',
+	);
+	foreach ( $ersetzt as $pfad => $alt ) {
+		$teile = explode( '.', $pfad );
+		if ( 1 === count( $teile ) ) {
+			if ( isset( $d['text'][ $pfad ], $std['text'][ $pfad ] ) && $d['text'][ $pfad ] === $alt ) {
+				$d['text'][ $pfad ] = $std['text'][ $pfad ];
+			}
+			continue;
+		}
+		list( $a, $b ) = $teile;
+		if ( isset( $d['text'][ $a ][ $b ], $std['text'][ $a ][ $b ] ) && $d['text'][ $a ][ $b ] === $alt ) {
+			$d['text'][ $a ][ $b ] = $std['text'][ $a ][ $b ];
+		}
+	}
+	foreach ( $std['text'] as $k => $v ) {
+		if ( ! isset( $d['text'][ $k ] ) ) {
+			$d['text'][ $k ] = $v;
+		} elseif ( is_array( $v ) && is_array( $d['text'][ $k ] ) ) {
+			$d['text'][ $k ] += $v;
+		}
+	}
+	return $d;
+}
+
 function sc_texte_speichern( $neu, $notiz = '' ) {
 	$ok = sc_texte_pruefen( $neu );
 	if ( is_wp_error( $ok ) ) {

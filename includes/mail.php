@@ -28,74 +28,87 @@ function sc_mail_absatz( $t, $stil = '' ) {
 	return '<p style="margin:0 0 14px;' . $stil . '">' . nl2br( esc_html( $t ) ) . '</p>';
 }
 
-/** Bericht mit Ampel, Checklisten und Hilfsangebot. */
-function sc_bericht_senden( $name, $email, $gruppe, $total, $areas, $listen ) {
+/** Mischt eine Farbe mit Weiss (0 = Farbe, 1 = Weiss). Für sanfte Hintergründe im Mail. */
+function sc_hell( $hex, $weiss = 0.9 ) {
+	$hex = ltrim( (string) $hex, '#' );
+	if ( 3 === strlen( $hex ) ) {
+		$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+	}
+	if ( ! preg_match( '/^[0-9a-f]{6}$/i', $hex ) ) {
+		return '#f6f4f1';
+	}
+	$c = array_map( 'hexdec', str_split( $hex, 2 ) );
+	return sprintf( '#%02x%02x%02x', ...array_map( function ( $x ) use ( $weiss ) {
+		return (int) round( $x + ( 255 - $x ) * $weiss );
+	}, $c ) );
+}
+
+/** Kurzes Mail: das Positive, die nächsten Schritte, ein Knopf zum ganzen Bericht und ein herzliches Hilfsangebot. */
+function sc_bericht_senden( $name, $email, $gruppe, $total, $areas, $listen, $link = '' ) {
 	$d = sc_texte();
 	if ( is_wp_error( $d ) ) {
 		return false;
 	}
-	$t  = $d['text'];
-	$m  = $t['mail'] ?? array();
-	$e  = sc_einstellung();
-	$f  = array( 'r' => $e['rot'], 'y' => $e['gelb'], 'g' => $e['gruen'] );
-	$r  = function ( $s, $map ) {
-		return preg_replace_callback( '/\{(\w+)\}/', function ( $x ) use ( $map ) {
-			return $map[ $x[1] ] ?? $x[0];
-		}, (string) $s );
+	$t   = $d['text'];
+	$m   = $t['mail'] ?? array();
+	$e   = sc_einstellung();
+	$f   = array( 'r' => $e['rot'], 'y' => $e['gelb'], 'g' => $e['gruen'] );
+	$akz = $e['akzent'];
+	$b   = sc_bericht_daten( $areas, $listen );
+	$h2  = function ( $txt ) {
+		return '<h2 style="font-size:18px;margin:28px 0 8px;font-weight:bold">' . esc_html( $txt ) . '</h2>';
+	};
+	$knopf = function ( $url, $txt ) use ( $akz ) {
+		return '<a href="' . esc_url( $url ) . '" style="display:inline-block;background:' . esc_attr( $akz ) . ';color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 24px;border-radius:999px">' . esc_html( $txt ) . '</a>';
 	};
 
-	$h  = sc_mail_absatz( $r( $m['anrede'] ?? 'Hallo {name}', array( 'name' => $name ) ) . ',' );
+	$h  = sc_mail_absatz( sc_ersetzen( $m['anrede'] ?? 'Hallo {name}', array( 'name' => $name ) ) . ',' );
 	$h .= sc_mail_absatz( $m['einleitung'] ?? '' );
-	$h .= '<p style="margin:18px 0;font-size:22px;font-weight:bold;color:' . esc_attr( $f[ sc_ampel( $total ) ] ) . '">'
-		. esc_html( $r( $m['gesamt'] ?? '{punkte} / 100', array( 'punkte' => $total ) ) ) . '</p>';
 
-	// Ampel, sortiert von schwach nach stark
-	$liste = array();
-	foreach ( $d['bereiche'] as $b ) {
-		if ( isset( $areas[ $b['id'] ] ) && null !== $areas[ $b['id'] ] ) {
-			$liste[] = $b + array( 'p' => $areas[ $b['id'] ] );
+	// Ergebnis
+	$l  = sc_ampel( $total );
+	$h .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 6px;background:' . esc_attr( sc_hell( $f[ $l ], 0.88 ) ) . ';border-radius:12px"><tr>'
+		. '<td style="padding:18px 6px 18px 20px;width:70px;font-size:40px;font-weight:bold;line-height:1">' . (int) $total . '</td>'
+		. '<td style="padding:18px 20px 18px 10px"><strong>' . esc_html( sc_ersetzen( $m['gesamt'] ?? '{punkte} von 100 Punkten', array( 'punkte' => $total ) ) ) . '</strong><br>'
+		. '<span style="color:#5d5750">' . esc_html( sc_gruen_satz( $m, $b ) ) . '</span></td></tr></table>';
+
+	// Das Positive
+	if ( $b['gut'] ) {
+		$h .= $h2( $b['gruen'] ? ( $m['gutTitel'] ?? 'Das machst du schon gut' ) : ( $m['gutTitelKeiner'] ?? 'Hier bist du schon am weitesten' ) );
+		foreach ( $b['gut'] as $x ) {
+			$h .= '<p style="margin:0 0 6px"><span style="color:' . esc_attr( $f['g'] ) . ';font-weight:bold">✓</span> ' . esc_html( $x['name'] ) . '</p>';
 		}
 	}
-	usort( $liste, function ( $a, $b ) {
-		return $a['p'] <=> $b['p'];
-	} );
-	$h .= '<h2 style="font-size:19px;margin:22px 0 10px">' . esc_html( $m['ampelTitel'] ?? 'Ampel' ) . '</h2>';
-	$h .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">';
-	foreach ( $liste as $b ) {
-		$l  = sc_ampel( $b['p'] );
-		$h .= '<tr><td width="22" valign="top" style="padding:10px 0"><span style="display:inline-block;width:14px;height:14px;border-radius:7px;background:' . esc_attr( $f[ $l ] ) . '"></span></td>'
-			. '<td style="padding:10px 0;border-bottom:1px solid #eee"><strong>' . esc_html( $b['name'] ) . '</strong> · ' . (int) $b['p'] . ' / 100 · ' . esc_html( $t['ampel'][ $l ] ?? '' )
-			. '<br><span style="color:#5d5750;font-size:15px">' . esc_html( 'g' === $l ? ( $b['lob'] ?? '' ) : ( $b['schritt'] ?? '' ) ) . '</span></td></tr>';
-	}
-	$h .= '</table>';
 
-	// Checklisten
-	$h .= '<h2 style="font-size:19px;margin:26px 0 6px">' . esc_html( $m['checklistenTitel'] ?? 'Checklisten' ) . '</h2>';
-	foreach ( $listen as $id ) {
-		$b = sc_bereich( $id );
-		if ( ! $b ) {
-			continue;
+	// Nächste Schritte
+	if ( $b['schritte'] ) {
+		$h .= $h2( $m['schritteTitel'] ?? 'Deine nächsten Schritte' );
+		$h .= '<p style="margin:0 0 12px;color:#5d5750">' . esc_html( $m['schritteHinweis'] ?? '' ) . '</p>';
+		$n  = 0;
+		foreach ( $b['schritte'] as $x ) {
+			$n++;
+			$h .= '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 12px"><tr>'
+				. '<td valign="top" style="width:34px"><span style="display:inline-block;width:26px;height:26px;line-height:26px;border-radius:13px;text-align:center;background:' . esc_attr( sc_hell( $akz, 0.85 ) ) . ';color:' . esc_attr( $akz ) . ';font-weight:bold;font-size:14px">' . $n . '</span></td>'
+				. '<td valign="top"><strong>' . esc_html( $x['name'] ) . '</strong><br>' . esc_html( $x['schritt'] ?? '' ) . '</td></tr></table>';
 		}
-		$h .= '<h3 style="font-size:17px;margin:16px 0 6px">' . esc_html( $b['name'] ) . '</h3><ol style="margin:0 0 10px;padding-left:22px">';
-		foreach ( (array) ( $b['checkliste'] ?? array() ) as $punkt ) {
-			$h .= '<li style="margin-bottom:6px">' . esc_html( $punkt ) . '</li>';
-		}
-		$h .= '</ol>';
 	}
 
-	// Hilfsangebot
-	$h .= '<div style="background:' . esc_attr( $e['text'] ) . ';color:#ffffff;border-radius:10px;padding:20px 22px;margin:26px 0">'
-		. '<h2 style="font-size:19px;margin:0 0 8px;color:#ffffff">' . esc_html( $t['hilfeTitel'] ?? '' ) . '</h2>'
-		. '<p style="margin:0 0 12px;color:#ffffff">' . esc_html( $t['hilfeText'] ?? '' ) . '</p>';
-	if ( $e['telefon'] ) {
-		$h .= '<p style="margin:0 0 6px;font-weight:bold;color:#ffffff">' . esc_html( $e['telefon'] ) . '</p>';
+	// Knopf zum ganzen Bericht
+	if ( $link ) {
+		$h .= '<p style="margin:26px 0 8px">' . $knopf( $link, $m['berichtKnopf'] ?? 'Bericht ansehen' ) . '</p>';
+		$h .= '<p style="margin:0 0 6px;font-size:14px;color:#5d5750">' . esc_html( $m['berichtHinweis'] ?? '' ) . '</p>';
 	}
-	if ( $e['kontakt_mail'] ) {
-		$h .= '<p style="margin:0 0 6px;font-weight:bold;color:#ffffff">' . esc_html( $e['kontakt_mail'] ) . '</p>';
+
+	// Hilfsangebot: hell und herzlich
+	$h .= '<div style="background:' . esc_attr( sc_hell( $akz, 0.92 ) ) . ';border-radius:12px;padding:22px 24px;margin:30px 0 24px">'
+		. '<p style="margin:0 0 8px;font-size:18px;font-weight:bold">' . esc_html( $m['hilfeTitel'] ?? ( $t['hilfeTitel'] ?? '' ) ) . '</p>'
+		. '<p style="margin:0 0 12px">' . esc_html( $m['hilfeText'] ?? ( $t['hilfeText'] ?? '' ) ) . '</p>';
+	$kontakt = array_filter( array( $e['telefon'], $e['kontakt_mail'] ) );
+	if ( $kontakt ) {
+		$h .= '<p style="margin:0 0 12px;font-weight:bold">' . esc_html( implode( ' · ', $kontakt ) ) . '</p>';
 	}
 	if ( $e['kontakt_link'] ) {
-		$h .= '<p style="margin:14px 0 0"><a href="' . esc_url( $e['kontakt_link'] ) . '" style="display:inline-block;background:' . esc_attr( $e['akzent'] ) . ';color:#ffffff;text-decoration:none;font-weight:bold;padding:10px 20px;border-radius:999px">'
-			. esc_html( $t['kontaktKnopf'] ?? 'Kontakt' ) . '</a></p>';
+		$h .= '<p style="margin:0"><a href="' . esc_url( $e['kontakt_link'] ) . '" style="color:' . esc_attr( $akz ) . ';font-weight:bold">' . esc_html( $t['kontaktKnopf'] ?? 'Kontakt' ) . ' →</a></p>';
 	}
 	$h .= '</div>';
 	$h .= sc_mail_absatz( $m['gruss'] ?? '' );

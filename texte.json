@@ -55,7 +55,7 @@
   "senden": "Bericht und Checkliste erhalten",
   "fehlerFelder": "Bitte Name und eine gültige E-Mail-Adresse angeben.",
   "fehlerOk": "Bitte bestätige das Einverständnis.",
-  "gesendet": "Danke! Bericht und Checklisten sind unterwegs zu {mail}. Hier sind die Checklisten schon mal:",
+  "gesendet": "Danke! Dein Bericht ist unterwegs zu {mail}. Du kannst ihn auch gleich hier öffnen:",
   "kopieren": "Checkliste kopieren",
   "kopiert": "Kopiert.",
   "hilfeTitel": "Lieber gemeinsam anschauen?",
@@ -84,14 +84,32 @@
   "mail": {
    "betreff": "Dein Ergebnis: Selbsttest Cybersicherheit",
    "anrede": "Hallo {name}",
-   "einleitung": "Danke, dass du den Selbsttest gemacht hast. Hier ist dein Ergebnis mit den Checklisten, die du gewählt hast.",
-   "gesamt": "Gesamtscore: {punkte} von 100 Punkten",
-   "ampelTitel": "Deine Ampel pro Bereich",
-   "checklistenTitel": "Deine Checklisten",
+   "einleitung": "Schön, dass du dir die Zeit genommen hast! Vorweg: Niemand ist überall perfekt aufgestellt. Wichtig ist, dass du jetzt weisst, wo du anfangen kannst.",
+   "gesamt": "{punkte} von 100 Punkten",
+   "gruenAnteil": "{g} von {n} Bereichen sind schon im grünen Bereich.",
+   "gutTitel": "Das machst du schon gut",
+   "schritteTitel": "Deine nächsten Schritte",
+   "schritteHinweis": "Du musst nicht alles auf einmal machen. Ein Schritt pro Woche bringt schon viel.",
    "gruss": "Herzliche Grüsse\nSam Marti",
-   "fuss": "Du erhältst dieses E-Mail, weil du auf martisam.ch den Selbsttest gemacht und den Bericht angefordert hast."
+   "fuss": "Du erhältst dieses E-Mail, weil du auf martisam.ch den Selbsttest gemacht und den Bericht angefordert hast.",
+   "berichtKnopf": "Deinen ganzen Bericht ansehen",
+   "berichtHinweis": "Dort findest du alle Bereiche und deine Checklisten, auch zum Ausdrucken oder als PDF. Der Link ist 12 Monate gültig.",
+   "hilfeTitel": "Brauchst du Hilfe?",
+   "hilfeText": "Ich bin gerne für dich da! Ruf mich an oder schreib mir, dann schauen wir dein Ergebnis zusammen an und finden die zwei, drei Schritte, die am meisten bringen.",
+   "gruenKeiner": "Am weitesten bist du schon bei: {bereich}.",
+   "gutTitelKeiner": "Hier bist du schon am weitesten"
   },
-  "start": "Zum Start"
+  "start": "Zum Start",
+  "berichtTag": "Dein persönlicher Bericht",
+  "berichtTitel": "Hallo {name}, hier ist dein Ergebnis",
+  "berichtDatum": "Selbsttest vom {datum}",
+  "berichtDrucken": "Drucken oder als PDF speichern",
+  "berichtNochmals": "Test nochmals machen",
+  "berichtAlleBereiche": "Alle Bereiche im Detail",
+  "berichtChecklisten": "Deine Checklisten",
+  "berichtChecklistenHinweis": "Zum Abhaken, in deinem Tempo.",
+  "berichtFehlt": "Dieser Bericht ist nicht mehr verfügbar. Berichte werden nach 12 Monaten gelöscht. Mach den Test einfach nochmals, er dauert nur ein paar Minuten.",
+  "berichtLink": "Deinen Bericht öffnen"
  },
  "bereiche": [
   {

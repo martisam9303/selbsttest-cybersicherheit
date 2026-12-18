@@ -68,6 +68,7 @@ function sc_einstellungen_bereinigen( $in ) {
 	$out['rundung']                   = min( 40, max( 0, (int) ( $in['rundung'] ?? 18 ) ) );
 	$out['knopf_rundung']             = min( 999, max( 0, (int) ( $in['knopf_rundung'] ?? 999 ) ) );
 	$out['daten_loeschen']            = empty( $in['daten_loeschen'] ) ? 0 : 1;
+	$out['einleitung']                = empty( $in['einleitung'] ) ? 0 : 1;
 	return $out;
 }
 
@@ -170,6 +171,10 @@ function sc_seite_einstellungen() {
 				$feld( 'text', 'Schrift', 'color' );
 				$feld( 'text_leise', 'Hilfetexte', 'color' );
 				$feld( 'linie', 'Rahmen und Linien', 'color' );
+				?>
+				<tr><th scope="row">Einleitung</th><td><label><input type="hidden" name="<?php echo esc_attr( $n ); ?>[einleitung]" value="0"><input type="checkbox" name="<?php echo esc_attr( $n ); ?>[einleitung]" value="1" <?php checked( $e['einleitung'], 1 ); ?>> Titel und Einleitung über dem Test anzeigen</label>
+				<p class="description">Ausschalten, wenn du die Einleitung lieber selbst mit Thrive gestaltest. Pro Seite geht es auch mit <code>[sicherheitscheck einleitung="nein"]</code>.</p></td></tr>
+				<?php
 				$feld( 'schrift', 'Schriftart', 'text', '«inherit» übernimmt die Schrift deiner Website. Sonst z. B. «Open Sans, sans-serif».' );
 				$feld( 'rundung', 'Rundung der Karten (px)', 'number' );
 				$feld( 'knopf_rundung', 'Rundung der Knöpfe (px)', 'number', '999 = ganz rund' );

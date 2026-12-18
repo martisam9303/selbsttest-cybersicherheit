@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Selbsttest zur Cybersicherheit
  * Description: Selbsttest zur Cybersicherheit «Wie sicher sind deine Daten?» mit Ampel, anonymer Statistik, Bericht per E-Mail und interner Auswertung. Einbinden mit dem Shortcode [sicherheitscheck].
- * Version: 1.2.1
+ * Version: 1.3.0
  * Author: Sam Marti
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SC_VERSION', '1.2.1' );
+define( 'SC_VERSION', '1.3.0' );
 define( 'SC_GITHUB', 'https://github.com/martisam9303/selbsttest-cybersicherheit/' );
 define( 'SC_FILE', __FILE__ );
 define( 'SC_DIR', plugin_dir_path( __FILE__ ) );
@@ -135,6 +135,7 @@ function sc_standard_einstellungen() {
 		'rundung'     => 18,
 		'knopf_rundung' => 999,
 		'daten_loeschen' => 0,
+		'einleitung'     => 1,
 	);
 }
 
@@ -148,8 +149,9 @@ function sc_einstellung( $key = null ) {
  * ------------------------------------------------------------- */
 add_shortcode( 'sicherheitscheck', 'sc_shortcode' );
 
-function sc_shortcode() {
-	$daten = sc_texte();
+function sc_shortcode( $atts = array() ) {
+	$atts    = shortcode_atts( array( 'einleitung' => '' ), $atts, 'sicherheitscheck' );
+	$daten   = sc_texte();
 	$bericht = isset( $_GET['bericht'] ) ? sanitize_key( wp_unslash( $_GET['bericht'] ) ) : ''; // phpcs:ignore
 	if ( is_wp_error( $daten ) ) {
 		return current_user_can( 'manage_options' )
@@ -157,16 +159,11 @@ function sc_shortcode() {
 			: '';
 	}
 	$e = sc_einstellung();
+	sc_druck_stil();
 
-	wp_enqueue_style( 'sicherheitscheck', SC_URL . 'assets/check.css', array(), SC_VERSION );
-	$vars = sprintf(
-		'#sc{--sc-hilfe-bg:%13$s;--sc-hilfe-text:%14$s;--sc-akzent:%1$s;--sc-rot:%2$s;--sc-gelb:%3$s;--sc-gruen:%4$s;--sc-hintergrund:%5$s;--sc-karte:%6$s;--sc-text:%7$s;--sc-text-leise:%8$s;--sc-linie:%9$s;--sc-schrift:%10$s;--sc-rundung:%11$dpx;--sc-knopf-rundung:%12$dpx}',
-		sanitize_hex_color( $e['akzent'] ), sanitize_hex_color( $e['rot'] ), sanitize_hex_color( $e['gelb'] ), sanitize_hex_color( $e['gruen'] ),
-		sanitize_hex_color( $e['hintergrund'] ), sanitize_hex_color( $e['karte'] ), sanitize_hex_color( $e['text'] ), sanitize_hex_color( $e['text_leise'] ),
-		sanitize_hex_color( $e['linie'] ), sc_schrift_bereinigen( $e['schrift'] ), (int) $e['rundung'], (int) $e['knopf_rundung'],
-		sanitize_hex_color( $e['hilfe_hintergrund'] ), sanitize_hex_color( $e['hilfe_text'] )
-	);
-	wp_add_inline_style( 'sicherheitscheck', $vars );
+	if ( $bericht ) {
+		return sc_bericht_seite( $bericht );
+	}
 
 	wp_enqueue_script( 'sicherheitscheck', SC_URL . 'assets/check.js', array(), SC_VERSION, true );
 	$cfg = array(
@@ -182,30 +179,68 @@ function sc_shortcode() {
 	);
 	wp_add_inline_script( 'sicherheitscheck', 'window.SC_CFG=' . wp_json_encode( $cfg, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ) . ';', 'before' );
 
-	if ( $bericht ) {
-		return sc_bericht_seite( $bericht );
-	}
+	// Einleitung: [sicherheitscheck einleitung="nein"] blendet sie aus, sonst gilt die Einstellung
+	$mit_einleitung = '' !== $atts['einleitung'] ? ! in_array( strtolower( $atts['einleitung'] ), array( 'nein', 'no', '0', 'false', 'aus' ), true ) : ! empty( $e['einleitung'] );
 
 	ob_start();
 	?>
 <div id="sc">
 <section class="wrap stage" id="quiz">
+	<?php if ( $mit_einleitung ) : ?>
 	<div class="side">
 		<span class="tag" id="t-kicker"></span>
 		<h2 class="h1" id="t-titel"></h2>
 		<p class="sub" id="t-untertitel"></p>
 		<p id="t-intro"></p>
-		<div class="light" aria-hidden="true"><i class="r on"></i><i class="y"></i><i class="g"></i></div>
 		<p class="small" id="t-anonym"></p>
 	</div>
+	<?php else : ?>
+	<p class="small anonym-kurz" id="t-anonym"></p>
+	<?php endif; ?>
 	<div class="card" id="qcard" aria-live="polite"></div>
 </section>
 <section class="wrap" id="result"></section>
 <section class="wrap" id="stats"></section>
-<noscript><p>Für den Selbsttest muss JavaScript eingeschaltet sein.</p></noscript>
 </div>
 	<?php
-	return ob_get_clean();
+	return sc_abgeschirmt( ob_get_clean() ) . '<noscript><p>Für den Selbsttest muss JavaScript eingeschaltet sein.</p></noscript>';
+}
+
+/** Farben und Schrift aus den Einstellungen als CSS-Variablen. */
+function sc_css_variablen() {
+	$e = sc_einstellung();
+	return sprintf(
+		'#sc{--sc-hilfe-bg:%13$s;--sc-hilfe-text:%14$s;--sc-akzent:%1$s;--sc-rot:%2$s;--sc-gelb:%3$s;--sc-gruen:%4$s;--sc-hintergrund:%5$s;--sc-karte:%6$s;--sc-text:%7$s;--sc-text-leise:%8$s;--sc-linie:%9$s;--sc-schrift:%10$s;--sc-rundung:%11$dpx;--sc-knopf-rundung:%12$dpx}',
+		sanitize_hex_color( $e['akzent'] ), sanitize_hex_color( $e['rot'] ), sanitize_hex_color( $e['gelb'] ), sanitize_hex_color( $e['gruen'] ),
+		sanitize_hex_color( $e['hintergrund'] ), sanitize_hex_color( $e['karte'] ), sanitize_hex_color( $e['text'] ), sanitize_hex_color( $e['text_leise'] ),
+		sanitize_hex_color( $e['linie'] ), sc_schrift_bereinigen( $e['schrift'] ), (int) $e['rundung'], (int) $e['knopf_rundung'],
+		sanitize_hex_color( $e['hilfe_hintergrund'] ), sanitize_hex_color( $e['hilfe_text'] )
+	);
+}
+
+/**
+ * Packt den Test in einen abgeschirmten Bereich (Shadow DOM). So können Theme und Seitenbaukasten
+ * (z. B. Thrive) die Gestaltung nicht verändern. Nur die Schrift wird von der Website übernommen.
+ */
+function sc_abgeschirmt( $html ) {
+	return '<div class="sc-host"><template shadowrootmode="open">'
+		. '<link rel="stylesheet" href="' . esc_url( SC_URL . 'assets/check.css?ver=' . SC_VERSION ) . '">'
+		. '<style>' . sc_css_variablen() . '</style>'
+		. $html
+		. '</template></div>'
+		. '<script>(function(){document.querySelectorAll(".sc-host").forEach(function(h){if(h.shadowRoot)return;var t=h.querySelector("template");if(!t)return;h.attachShadow({mode:"open"}).appendChild(t.content);t.remove();});})();</script>';
+}
+
+/** Beim Drucken nur den Test bzw. Bericht zeigen (wirkt ausserhalb des abgeschirmten Bereichs). */
+function sc_druck_stil() {
+	static $fertig = false;
+	if ( $fertig ) {
+		return;
+	}
+	$fertig = true;
+	wp_register_style( 'sicherheitscheck-druck', false, array(), SC_VERSION );
+	wp_enqueue_style( 'sicherheitscheck-druck' );
+	wp_add_inline_style( 'sicherheitscheck-druck', '.sc-host{display:block}@media print{html.sc-druck body>*:not(.sc-host){display:none!important}html.sc-druck body{margin:0!important;padding:0!important;background:#fff!important}}' );
 }
 
 function sc_schrift_bereinigen( $s ) {

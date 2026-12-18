@@ -15,7 +15,7 @@
   --sc-knopf-rundung: 999px; /* Ecken der Knöpfe (999px = ganz rund) */
   --sc-tempo: .28s;     /* Dauer der Überblendung zwischen den Fragen */
 }
-#sc{background:var(--sc-hintergrund);color:var(--sc-text);font:16px/1.55 var(--sc-schrift)}
+#sc{background:var(--sc-hintergrund);color:var(--sc-text);font:16px/1.55 var(--sc-schrift);letter-spacing:normal;text-transform:none;text-align:left;border-radius:16px;-webkit-font-smoothing:antialiased}
 #sc *{box-sizing:border-box;min-width:0}
 #sc h1,#sc h2,#sc h3{line-height:1.08;margin:0 0 .4em;font-weight:800;color:inherit;font-family:inherit}
 #sc h1,#sc .h1{font-size:clamp(32px,5.2vw,52px)}#sc h2{font-size:clamp(24px,3.3vw,34px)}#sc h3{font-size:19px}
@@ -150,7 +150,7 @@
 #sc .hf-kontakt{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 #sc .hf-kontakt li{display:flex;gap:16px;align-items:center;padding:12px 4px;border-top:1px solid rgba(255,255,255,.4);border-bottom:1px solid rgba(255,255,255,.4)}
 #sc .hf-kontakt svg{width:30px;height:30px;flex:none;fill:var(--sc-akzent)}
-#sc .hf-kontakt a{color:inherit;text-decoration:none}
+#sc .hf-kontakt a{color:inherit;text-decoration:none;white-space:nowrap}
 #sc .hf-kontakt a:hover{text-decoration:underline}
 @media(max-width:900px){#sc .hf{grid-template-columns:minmax(0,1fr)}#sc .hf-foto{width:110px;height:110px}}
 #sc .helpcard{display:none}
@@ -301,4 +301,15 @@
 #sc .hf-kontakt svg{width:22px;height:22px}
 #sc .kpi b{font-size:30px}
 @media(max-width:560px){#sc .top{grid-template-columns:minmax(0,1fr)}#sc .ring{max-width:130px}#sc .hf{grid-template-columns:minmax(0,1fr)}}
+}
+
+@media screen{#sc .anonym-kurz{margin:0 0 10px;font-size:12.5px}}
+/* Berichtsseite am Bildschirm: weisse Kacheln auf hellgrauem Grund, wie im Mail */
+@media screen{
+#sc.sc-bericht>.wrap{padding:clamp(18px,3vw,32px) clamp(16px,4vw,40px)!important}
+#sc.sc-bericht .b-score,#sc.sc-bericht .card,#sc.sc-bericht .row{background:var(--sc-karte)}
+#sc.sc-bericht h2{margin:28px 0 8px;font-size:21px}#sc.sc-bericht h2.h1{font-size:clamp(22px,3vw,28px)}
+#sc.sc-bericht .b-zwei{gap:20px}
+#sc .b-score b{font-size:40px}
+#sc.sc-bericht .row{grid-template-columns:20px minmax(0,1fr) auto}
 }

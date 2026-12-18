@@ -80,7 +80,7 @@ function sc_bericht_seite( $token ) {
 	$zum_test = esc_url( remove_query_arg( 'bericht' ) );
 
 	if ( ! $k ) {
-		return '<div id="sc" data-ready="1"><section class="wrap" style="padding:40px 0"><div class="card"><p>' . esc_html( $t['berichtFehlt'] ?? '' ) . '</p><p><a class="btn acc" href="' . $zum_test . '">' . esc_html( $t['berichtNochmals'] ?? 'Zum Test' ) . '</a></p></div></section></div>';
+		return sc_abgeschirmt( '<div id="sc" data-ready="1"><section class="wrap"><div class="card"><p>' . esc_html( $t['berichtFehlt'] ?? '' ) . '</p><p><a class="btn acc" href="' . $zum_test . '">' . esc_html( $t['berichtNochmals'] ?? 'Zum Test' ) . '</a></p></div></section></div>' );
 	}
 
 	$e      = sc_einstellung();
@@ -150,13 +150,12 @@ function sc_bericht_seite( $token ) {
 	<p class="b-aktion" style="margin-top:28px"><a class="btn ghost" href="<?php echo $zum_test; // phpcs:ignore ?>"><?php echo esc_html( $t['berichtNochmals'] ?? '' ); ?></a></p>
 </section>
 </div>
-<script>
-(function(){var sc=document.getElementById('sc'),platz=document.createComment('sc');
-addEventListener('beforeprint',function(){if(sc.parentNode!==document.body){sc.parentNode.insertBefore(platz,sc);document.body.insertBefore(sc,document.body.firstChild)}document.documentElement.classList.add('sc-druck')});
-addEventListener('afterprint',function(){document.documentElement.classList.remove('sc-druck');if(platz.parentNode){platz.parentNode.insertBefore(sc,platz);platz.remove()}});})();
-</script>
+
 	<?php
-	return ob_get_clean();
+	$druck = "<script>(function(){var h=document.querySelector('.sc-host.sc-bericht-host');if(!h)return;var platz=document.createComment('sc');"
+		. "addEventListener('beforeprint',function(){if(h.parentNode!==document.body){h.parentNode.insertBefore(platz,h);document.body.insertBefore(h,document.body.firstChild)}document.documentElement.classList.add('sc-druck')});"
+		. "addEventListener('afterprint',function(){document.documentElement.classList.remove('sc-druck');if(platz.parentNode){platz.parentNode.insertBefore(h,platz);platz.remove()}});})();</script>";
+	return str_replace( '<div class="sc-host">', '<div class="sc-host sc-bericht-host">', sc_abgeschirmt( ob_get_clean() ) ) . $druck;
 }
 
 /** Beispieldaten für die Vorschau und das Test-Mail (nur für dich sichtbar, wenn du eingeloggt bist). */
@@ -218,7 +217,7 @@ function sc_hilfe_seite( $titel, $text ) {
 	$kn  = is_wp_error( $t ) ? 'Kontakt aufnehmen' : ( $t['text']['kontaktKnopf'] ?? 'Kontakt aufnehmen' );
 	$h   = '<div class="hf">';
 	if ( $e['foto_url'] ) {
-		$h .= '<img class="hf-foto" src="' . esc_url( $e['foto_url'] ) . '" alt="' . esc_attr( $e['absender_name'] ) . '" loading="lazy">';
+		$h .= '<img class="hf-foto" src="' . esc_url( $e['foto_url'] ) . '" alt="' . esc_attr( $e['absender_name'] ) . '">';
 	}
 	$h .= '<div class="hf-text"><h2>' . esc_html( $titel ) . '</h2><p>' . esc_html( $text ) . '</p>';
 	if ( $e['kontakt_link'] ) {

@@ -1,6 +1,7 @@
 /* Selbsttest Cybersicherheit – Ablauf im Browser. Die Texte kommen aus WordPress (Selbsttest > Fragen und Texte). */
 (function(){
-const ROOT=document.getElementById('sc');if(!ROOT||ROOT.dataset.ready)return;ROOT.dataset.ready='1';
+const HOST=[...document.querySelectorAll('.sc-host')].find(h=>{const r=h.shadowRoot&&h.shadowRoot.getElementById('sc');return r&&!r.dataset.ready});
+const ROOT=HOST?HOST.shadowRoot.getElementById('sc'):document.getElementById('sc');if(!ROOT||ROOT.dataset.ready)return;ROOT.dataset.ready='1';
 const CFG=window.SC_CFG||{},D=CFG.daten||{},K=CFG.kontakt||{};
 const TEXT=D.text||{},BEREICHE=D.bereiche||[];
 const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);

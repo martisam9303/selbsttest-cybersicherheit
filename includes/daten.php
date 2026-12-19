@@ -99,7 +99,7 @@ function sc_texte_ergaenzen( $d ) {
 	// Version 1.4: alte, unveränderte Standardtexte und Checklisten durch die neuen ersetzen, Links ergänzen.
 	$alt14 = json_decode( (string) @file_get_contents( SC_DIR . 'includes/alte-standards.json' ), true ) ?: array();
 	foreach ( (array) ( $alt14['text'] ?? array() ) as $k => $v ) {
-		if ( isset( $d['text'][ $k ], $std['text'][ $k ] ) && $d['text'][ $k ] === $v ) {
+		if ( isset( $d['text'][ $k ], $std['text'][ $k ] ) && in_array( $d['text'][ $k ], (array) $v, true ) ) {
 			$d['text'][ $k ] = $std['text'][ $k ];
 		}
 	}

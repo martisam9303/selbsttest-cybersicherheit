@@ -19,6 +19,11 @@ add_action( 'rest_api_init', function () {
 		},
 		'permission_callback' => '__return_true',
 	) );
+	register_rest_route( 'sicherheitscheck/v1', '/haken', array(
+		'methods'             => 'POST',
+		'callback'            => 'sc_rest_haken',
+		'permission_callback' => '__return_true',
+	) );
 	register_rest_route( 'sicherheitscheck/v1', '/bericht', array(
 		'methods'             => 'POST',
 		'callback'            => 'sc_rest_bericht',
@@ -93,7 +98,6 @@ function sc_rest_bericht( WP_REST_Request $req ) {
 	$listen  = array_values( array_unique( array_filter( (array) ( $p['checklisten'] ?? array() ), function ( $x ) use ( $ids ) {
 		return is_string( $x ) && in_array( $x, $ids, true );
 	} ) ) );
-	$listen  = array_slice( $listen, 0, 3 );
 	if ( ! $listen ) {
 		return new WP_Error( 'sc_daten', 'Keine Checkliste gewählt.', array( 'status' => 400 ) );
 	}
@@ -131,4 +135,45 @@ function sc_rest_bericht( WP_REST_Request $req ) {
 		return new WP_Error( 'sc_mail', 'Das E-Mail konnte nicht verschickt werden.', array( 'status' => 500 ) );
 	}
 	return rest_ensure_response( array( 'ok' => true, 'link' => $link ) );
+}
+
+/** Kurze Kennung eines Checklisten-Punkts. Bleibt gleich, solange der Text gleich bleibt. */
+function sc_punkt_kennung( $text ) {
+	return substr( md5( (string) $text ), 0, 10 );
+}
+
+/** Speichert einen Haken in der Checkliste des persönlichen Berichts. */
+function sc_rest_haken( WP_REST_Request $req ) {
+	if ( ! sc_limit( 'haken', 400, HOUR_IN_SECONDS ) ) {
+		return new WP_Error( 'sc_limit', 'Zu viele Anfragen.', array( 'status' => 429 ) );
+	}
+	if ( get_option( 'sc_db_version' ) !== SC_VERSION ) {
+		sc_tabellen_anlegen();
+	}
+	$p       = (array) $req->get_json_params();
+	$token   = (string) ( $p['token'] ?? '' );
+	$bereich = (string) ( $p['bereich'] ?? '' );
+	$punkt   = (string) ( $p['punkt'] ?? '' );
+	$wert    = ! empty( $p['wert'] );
+	if ( ! preg_match( '/^[a-z0-9]{20,40}$/', $token ) || ! preg_match( '/^[a-f0-9]{10}$/', $punkt ) ) {
+		return new WP_Error( 'sc_daten', 'Ungültige Daten.', array( 'status' => 400 ) );
+	}
+	global $wpdb;
+	$t = $wpdb->prefix . 'sc_kontakte';
+	$k = $wpdb->get_row( $wpdb->prepare( "SELECT id, checklisten, erledigt FROM $t WHERE token = %s LIMIT 1", $token ), ARRAY_A ); // phpcs:ignore
+	if ( ! $k ) {
+		return new WP_Error( 'sc_daten', 'Bericht nicht gefunden.', array( 'status' => 404 ) );
+	}
+	$b = sc_bereich( $bereich );
+	if ( ! $b || ! in_array( $bereich, explode( ',', $k['checklisten'] ), true ) || ! in_array( $punkt, array_map( 'sc_punkt_kennung', (array) $b['checkliste'] ), true ) ) {
+		return new WP_Error( 'sc_daten', 'Ungültige Daten.', array( 'status' => 400 ) );
+	}
+	$e     = json_decode( (string) $k['erledigt'], true ) ?: array();
+	$liste = array_values( array_diff( (array) ( $e[ $bereich ] ?? array() ), array( $punkt ) ) );
+	if ( $wert ) {
+		$liste[] = $punkt;
+	}
+	$e[ $bereich ] = array_slice( $liste, 0, 40 );
+	$wpdb->update( $t, array( 'erledigt' => wp_json_encode( $e ) ), array( 'id' => (int) $k['id'] ) );
+	return rest_ensure_response( array( 'ok' => true ) );
 }

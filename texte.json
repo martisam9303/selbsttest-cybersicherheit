@@ -1,6 +1,6 @@
 {
  "_hinweis": "Ausgangsfassung der Texte. Nach dem ersten Aktivieren bearbeitest du alles im WordPress-Backend unter Selbsttest > Fragen und Texte. Diese Datei wird nur noch gelesen, wenn du dort «Auf Standard zurücksetzen» wählst oder neue Standardtexte übernimmst.",
- "version": 2,
+ "version": 3,
  "text": {
   "kicker": "Selbsttest zur Cybersicherheit",
   "titel": "Wie sicher sind deine Daten?",
@@ -35,7 +35,7 @@
   "legendeAlle": "Durchschnitt aller Teilnehmenden",
   "angebotTag": "Gratis: Bericht und Checkliste",
   "angebotTitel": "Dein Ergebnis und die wichtigsten Massnahmen per E-Mail",
-  "angebotText": "Die komplette Checkliste für alle Bereiche und deinen Bericht zum Ausdrucken bekommst du per E-Mail. Wähle, welche Bereiche dir am wichtigsten sind.",
+  "angebotText": "Wähle, für welche Bereiche du die komplette Checkliste möchtest, egal ob rot, gelb oder grün. Du bekommst sie zusammen mit deinem Bericht zum Ausdrucken per E-Mail.",
   "wahlSchwach": "Grösster Handlungsbedarf",
   "wahlLeicht": "Am schnellsten selbst erledigt",
   "fehlerWahl": "Bitte wähle mindestens einen Bereich.",
@@ -106,11 +106,16 @@
   "berichtNochmals": "Test nochmals machen",
   "berichtAlleBereiche": "Alle Bereiche im Detail",
   "berichtChecklisten": "Deine Checklisten",
-  "berichtChecklistenHinweis": "Zum Abhaken, in deinem Tempo.",
+  "berichtChecklistenHinweis": "Hake ab, was erledigt ist. Deine Haken werden gespeichert, du kannst also jederzeit weitermachen.",
   "berichtFehlt": "Dieser Bericht ist nicht mehr verfügbar. Berichte werden nach 12 Monaten gelöscht. Mach den Test einfach nochmals, er dauert nur ein paar Minuten.",
   "berichtLink": "Deinen Bericht öffnen",
   "schritteTitel": "Deine nächsten zwei Schritte",
-  "linksTitel": "Mehr dazu"
+  "linksTitel": "Mehr dazu",
+  "berichtErledigt": "{n} von {m} erledigt",
+  "berichtGespeichert": "Gespeichert",
+  "berichtNichtGespeichert": "Konnte nicht gespeichert werden. Bitte später nochmals versuchen.",
+  "alleWaehlen": "Alle auswählen",
+  "keineWaehlen": "Keine auswählen"
  },
  "bereiche": [
   {

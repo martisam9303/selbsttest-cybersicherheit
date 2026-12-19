@@ -19,6 +19,10 @@ add_action( 'send_headers', function () {
 	if ( isset( $_GET['bericht'] ) ) { // phpcs:ignore
 		header( 'Referrer-Policy: no-referrer' );
 		header( 'X-Robots-Tag: noindex, nofollow' );
+		nocache_headers(); // Haken sollen nach dem Neuladen stimmen
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
 	}
 } );
 
@@ -133,22 +137,29 @@ function sc_bericht_seite( $token ) {
 	</div>
 
 	<?php
-	// Alle Checklisten: zuerst die gewählten, dann die übrigen nach Handlungsbedarf (schwächste zuerst).
-	$alle_listen = array_values( array_unique( array_merge( $listen, array_keys( array_reverse( $b['liste'], true ) ) ) ) );
+	// Gewählte Checklisten, der grösste Handlungsbedarf zuerst. Haken sind beim Bericht gespeichert.
+	$alle_listen = array_values( array_filter( array_keys( array_reverse( $b['liste'], true ) ), function ( $id ) use ( $listen ) {
+		return in_array( $id, $listen, true );
+	} ) );
+	$erledigt = json_decode( (string) ( $k['erledigt'] ?? '' ), true ) ?: array();
+	$echt     = 'vorschau' !== $token;
 	?>
+	<?php if ( $alle_listen ) : ?>
 	<h2><?php echo esc_html( $t['berichtChecklisten'] ?? '' ); ?></h2>
 	<p class="small"><?php echo esc_html( $t['berichtChecklistenHinweis'] ?? '' ); ?></p>
-	<div class="b-listen">
-		<?php foreach ( $alle_listen as $id ) : $x = sc_bereich( $id ); if ( ! $x || empty( $x['checkliste'] ) ) { continue; } $lk = sc_links_fuer( $x, $k['gruppe'] ?? '' ); $p = $b['liste'][ $id ]['p'] ?? null; ?>
-		<div class="card b-liste">
+	<div class="b-listen"<?php echo $echt ? ' data-token="' . esc_attr( $token ) . '" data-rest="' . esc_url( rest_url( 'sicherheitscheck/v1/haken' ) ) . '"' : ''; ?>>
+		<?php foreach ( $alle_listen as $id ) : $x = sc_bereich( $id ); if ( ! $x || empty( $x['checkliste'] ) ) { continue; } $lk = sc_links_fuer( $x, $k['gruppe'] ?? '' ); $p = $b['liste'][ $id ]['p'] ?? null; $da = (array) ( $erledigt[ $id ] ?? array() ); $n_da = 0; ?>
+		<div class="card b-liste" data-b="<?php echo esc_attr( $id ); ?>">
 			<h3><?php if ( null !== $p ) : ?><span class="dot <?php echo esc_attr( sc_ampel( $p ) ); ?>"></span><?php endif; ?><?php echo esc_html( $x['name'] ); ?></h3>
-			<ul><?php foreach ( (array) $x['checkliste'] as $punkt ) : ?><li><label><input type="checkbox"> <span><?php echo esc_html( $punkt ); ?></span></label></li><?php endforeach; ?></ul>
+			<ul><?php foreach ( (array) $x['checkliste'] as $punkt ) : $h = sc_punkt_kennung( $punkt ); $an = in_array( $h, $da, true ); $n_da += $an ? 1 : 0; ?><li><label><input type="checkbox" data-h="<?php echo esc_attr( $h ); ?>"<?php checked( $an ); ?>> <span><?php echo esc_html( $punkt ); ?></span></label></li><?php endforeach; ?></ul>
+			<p class="b-stand"><span class="b-zahl"><?php echo esc_html( sc_ersetzen( $t['berichtErledigt'] ?? '{n} von {m} erledigt', array( 'n' => $n_da, 'm' => count( (array) $x['checkliste'] ) ) ) ); ?></span> <span class="b-ok" aria-live="polite"></span></p>
 			<?php if ( $lk ) : ?><p class="b-links"><?php echo esc_html( $t['linksTitel'] ?? 'Mehr dazu' ); ?>: <?php echo implode( ' · ', array_map( function ( $l ) {
 				return '<a href="' . esc_url( $l['url'] ) . '" target="_blank" rel="noopener">' . esc_html( $l['titel'] ) . '</a><span class="b-url"> (' . esc_html( preg_replace( '#^https?://(www\.)?#', '', rtrim( $l['url'], '/' ) ) ) . ')</span>';
 			}, $lk ) ); // phpcs:ignore -- escaped ?></p><?php endif; ?>
 		</div>
 		<?php endforeach; ?>
 	</div>
+	<?php endif; ?>
 
 	<h2><?php echo esc_html( $t['berichtAlleBereiche'] ?? '' ); ?></h2>
 	<div class="rows">
@@ -167,7 +178,16 @@ function sc_bericht_seite( $token ) {
 	$druck = "<script>(function(){var h=document.querySelector('.sc-host.sc-bericht-host');if(!h)return;var platz=document.createComment('sc');"
 		. "addEventListener('beforeprint',function(){if(h.parentNode!==document.body){h.parentNode.insertBefore(platz,h);document.body.insertBefore(h,document.body.firstChild)}document.documentElement.classList.add('sc-druck')});"
 		. "addEventListener('afterprint',function(){document.documentElement.classList.remove('sc-druck');if(platz.parentNode){platz.parentNode.insertBefore(h,platz);platz.remove()}});})();</script>";
-	return str_replace( '<div class="sc-host">', '<div class="sc-host sc-bericht-host">', sc_abgeschirmt( ob_get_clean() ) ) . $druck;
+	$vorlage = wp_json_encode( $t['berichtErledigt'] ?? '{n} von {m} erledigt' );
+	$gesp    = wp_json_encode( $t['berichtGespeichert'] ?? 'Gespeichert' );
+	$fehler  = wp_json_encode( $t['berichtNichtGespeichert'] ?? 'Konnte nicht gespeichert werden.' );
+	$haken   = "<script>(function(){var h=document.querySelector('.sc-host.sc-bericht-host'),t=0;function los(){var r=h&&h.shadowRoot;if(!r){if(t++<50)setTimeout(los,100);return}var L=r.querySelector('.b-listen[data-token]');if(!L)return;"
+		. "L.addEventListener('change',function(e){var c=e.target;if(!c.matches('input[data-h]'))return;var k=c.closest('.b-liste'),alle=k.querySelectorAll('input[data-h]'),n=0;for(var i=0;i<alle.length;i++)if(alle[i].checked)n++;"
+		. "k.querySelector('.b-zahl').textContent=$vorlage.replace('{n}',n).replace('{m}',alle.length);var ok=k.querySelector('.b-ok');ok.textContent='';"
+		. "fetch(L.dataset.rest,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:L.dataset.token,bereich:k.dataset.b,punkt:c.dataset.h,wert:c.checked})})"
+		. ".then(function(x){ok.textContent=x.ok?'\u2713 '+$gesp:$fehler;ok.className='b-ok'+(x.ok?'':' b-fehler')}).catch(function(){ok.textContent=$fehler;ok.className='b-ok b-fehler'})})}"
+		. "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',los);else los()})();</script>";
+	return str_replace( '<div class="sc-host">', '<div class="sc-host sc-bericht-host">', sc_abgeschirmt( ob_get_clean() ) ) . $druck . $haken;
 }
 
 /** Beispieldaten für die Vorschau und das Test-Mail (nur für dich sichtbar, wenn du eingeloggt bist). */

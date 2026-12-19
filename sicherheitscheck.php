@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Selbsttest zur Cybersicherheit
  * Description: Selbsttest zur Cybersicherheit «Wie sicher sind deine Daten?» mit Ampel, anonymer Statistik, Bericht per E-Mail und interner Auswertung. Einbinden mit dem Shortcode [sicherheitscheck].
- * Version: 1.4.0
+ * Version: 1.5.0
  * Author: Sam Marti
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SC_VERSION', '1.4.0' );
+define( 'SC_VERSION', '1.5.0' );
 define( 'SC_GITHUB', 'https://github.com/martisam9303/selbsttest-cybersicherheit/' );
 define( 'SC_FILE', __FILE__ );
 define( 'SC_DIR', plugin_dir_path( __FILE__ ) );
@@ -94,6 +94,7 @@ function sc_tabellen_anlegen() {
 		mail_ok tinyint NOT NULL DEFAULT 0,
 		token varchar(40) NOT NULL DEFAULT '',
 		seite varchar(255) NOT NULL DEFAULT '',
+		erledigt text NULL,
 		PRIMARY KEY  (id),
 		KEY erstellt (erstellt),
 		KEY token (token)

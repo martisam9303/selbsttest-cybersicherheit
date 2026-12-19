@@ -130,7 +130,7 @@ async function showResult(){
  const sorted=[...ar].sort((a,b)=>r.areas[a.id]-r.areas[b.id]),worst=sorted[0];
  const offen=ar.filter(b=>r.areas[b.id]<75),easy=(offen.length?offen:ar).slice().sort((a,b)=>a.leicht-b.leicht)[0];
  S.worst=worst.id;S.easy=easy.id;
- const urgent=sorted.filter(b=>r.areas[b.id]<75).slice(0,3);S.choices=(urgent.length?urgent:[worst]).map(b=>b.id);
+ S.choices=sorted.map(b=>b.id);
  if(!S.picks)S.picks=[S.choices[0]];
  const desc=[...sorted].reverse(),gruen=desc.filter(b=>lamp(r.areas[b.id])==='g'),M=TEXT.mail||{};
  const positiv=gruen.length?fill(M.gruenAnteil||'',{g:gruen.length,n:ar.length}):(M.gruenKeiner||'');
@@ -157,6 +157,7 @@ function renderOffer(){
  const O=$('offer');if(!O)return;
  if(S.unlocked){O.innerHTML=`<span class="tag">${esc(TEXT.angebotTag)}</span><h2>${esc(TEXT.angebotTitel)}</h2><p>${esc(fill(TEXT.gesendet,{mail:S.mailTo||''}))}</p>${S.link?`<p><a class="btn acc" href="${esc(S.link)}">${esc(TEXT.berichtLink||'Bericht öffnen')}</a></p>`:''}`;return}
  O.innerHTML=`<span class="tag">${esc(TEXT.angebotTag)}</span><h2>${esc(TEXT.angebotTitel)}</h2><p>${esc(TEXT.angebotText)}</p>
+ <p class="pickall"><button class="lnk" type="button" id="pall">${esc(S.picks.length===S.choices.length?(TEXT.keineWaehlen||'Keine auswählen'):(TEXT.alleWaehlen||'Alle auswählen'))}</button></p>
  <div class="pick" role="group">${S.choices.map(id=>{const a=area(id),on=S.picks.includes(id),l=lamp(S.r.areas[id]);return `<button class="opt" type="button" data-p="${id}" role="checkbox" aria-checked="${on}"><span class="box">${on?'✓':''}</span><span class="dot ${l}" style="width:14px;height:14px;flex:none;margin:0"></span><span><b>${esc(a.name)}</b><br><span class="small">${esc(choiceLabel(id))}</span></span></button>`}).join('')}</div>
  <form id="cf" novalidate><label class="f" for="cn">${esc(TEXT.feldName)}</label><input class="t" id="cn" autocomplete="name"><label class="f" for="ce">${esc(TEXT.feldMail)}</label><input class="t" id="ce" type="email" autocomplete="email"><label class="f" for="co">${esc(TEXT.feldOrg)}</label><input class="t" id="co" autocomplete="organization">
  <label class="consent"><input type="checkbox" id="cc"><span>${esc(TEXT.einverstanden)} ${K.datenschutz?`<a href="${esc(K.datenschutz)}" target="_blank" rel="noopener">${esc(TEXT.datenschutzText)}</a>`:''}</span></label>
@@ -164,7 +165,8 @@ function renderOffer(){
 }
 $('result').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.p){const id=b.dataset.p;S.picks=S.picks.includes(id)?S.picks.filter(x=>x!==id):[...S.picks,id];const on=S.picks.includes(id);b.setAttribute('aria-checked',on);b.querySelector('.box').textContent=on?'✓':'';return}
+ if(b.id==='pall'){const alle=S.picks.length!==S.choices.length;S.picks=alle?S.choices.slice():[];$('result').querySelectorAll('[data-p]').forEach(x=>{x.setAttribute('aria-checked',alle);x.querySelector('.box').textContent=alle?'✓':''});b.textContent=alle?(TEXT.keineWaehlen||'Keine auswählen'):(TEXT.alleWaehlen||'Alle auswählen');return}
+ if(b.dataset.p){const id=b.dataset.p;S.picks=S.picks.includes(id)?S.picks.filter(x=>x!==id):[...S.picks,id];const on=S.picks.includes(id);b.setAttribute('aria-checked',on);b.querySelector('.box').textContent=on?'✓':'';const pa=$('pall');if(pa)pa.textContent=S.picks.length===S.choices.length?(TEXT.keineWaehlen||'Keine auswählen'):(TEXT.alleWaehlen||'Alle auswählen');return}
  if(b.id==='again'){S={a:{},i:0,done:false};open=false;$('result').style.display='none';$('quiz').style.display='';render();SC.scrollIntoView?.({block:'start'});return}
  if(b.id==='copy'){const txt=S.unlocked.map(id=>{const a=area(id);return a.name+'\n'+a.checkliste.map((x,k)=>(k+1)+'. '+x).join('\n')}).join('\n\n');navigator.clipboard?.writeText(txt).then(()=>$('cpd').textContent=TEXT.kopiert,()=>{})}
 });

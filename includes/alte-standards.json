@@ -60,8 +60,18 @@
   ]
  },
  "text": {
-  "angebotText": "Wähle, für welche Bereiche du eine Checkliste möchtest. Wir schicken dir dazu deinen Bericht mit der Ampel.",
-  "ampelHinweis": "Tippe auf einen Bereich, um zu sehen, wie die Bewertung zustande kommt.",
-  "statistikLink": "Gesamtstatistik ansehen"
+  "angebotText": [
+   "Wähle, für welche Bereiche du eine Checkliste möchtest. Wir schicken dir dazu deinen Bericht mit der Ampel.",
+   "Die komplette Checkliste für alle Bereiche und deinen Bericht zum Ausdrucken bekommst du per E-Mail. Wähle, welche Bereiche dir am wichtigsten sind."
+  ],
+  "ampelHinweis": [
+   "Tippe auf einen Bereich, um zu sehen, wie die Bewertung zustande kommt."
+  ],
+  "statistikLink": [
+   "Gesamtstatistik ansehen"
+  ],
+  "berichtChecklistenHinweis": [
+   "Zum Abhaken, in deinem Tempo."
+  ]
  }
 }

@@ -359,3 +359,15 @@
 #sc .b-links a{color:var(--sc-text);font-weight:600}
 #sc .b-url{display:none}
 @media print{#sc .b-url{display:inline}#sc .b-links{font-size:7.5pt!important;margin-top:3pt!important}#sc .b-links a{text-decoration:none}}
+
+/* Auswahl aller Bereiche und gespeicherte Haken (1.5) */
+#sc .pick{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:6px}
+#sc .pickall{margin:14px 0 0;text-align:right}
+#sc .lnk{background:none;border:0;padding:4px 0;font:inherit;font-size:14px;font-weight:700;color:var(--sc-text);text-decoration:underline;text-decoration-color:var(--sc-akzent);text-underline-offset:3px;cursor:pointer}
+#sc .lnk:hover{color:var(--sc-akzent)}
+#sc .b-stand{font-size:13px;color:var(--sc-text-leise);margin:8px 0 0}
+#sc .b-ok{color:var(--sc-gruen);font-weight:600;margin-left:6px}
+#sc .b-ok.b-fehler{color:var(--sc-rot)}
+#sc .b-liste input[type=checkbox]{accent-color:var(--sc-akzent);width:16px;height:16px}
+#sc .b-liste li:has(input:checked) span{color:var(--sc-text-leise);text-decoration:line-through;text-decoration-color:var(--sc-linie)}
+@media print{#sc .b-ok{display:none}#sc .b-stand{font-size:7.5pt!important;margin-top:2pt!important}}

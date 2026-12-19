@@ -372,3 +372,21 @@
 #sc .b-liste input[type=checkbox]{accent-color:var(--sc-akzent);width:16px;height:16px}
 #sc .b-liste li:has(input:checked) span{color:var(--sc-text-leise);text-decoration:line-through;text-decoration-color:var(--sc-linie)}
 @media print{#sc .b-ok{display:none}#sc .b-stand{font-size:7.5pt!important;margin-top:2pt!important}}
+
+/* Ergebnisseite drucken (1.5.2): ohne Formular, Knöpfe und Fragen */
+@media print{
+ #sc #result .two,#sc #result .stl,#sc #result .nav,#sc #result .legend,#sc #result .hint,#sc #quiz,#sc #stats,#sc .sc-einleitung{display:none!important}
+ #sc #result{display:block!important;padding:0!important;opacity:1!important;transform:none!important}
+ #sc #result .top{grid-template-columns:110pt minmax(0,1fr)!important;gap:16pt!important;margin-bottom:6pt!important;break-inside:avoid}
+ #sc #result .ring{max-width:110pt!important}
+ #sc #result h2{font-size:12.5pt!important;margin:10pt 0 4pt!important}
+ #sc #result h2.h1{font-size:17pt!important}
+ #sc #result p{font-size:9.5pt!important}
+ #sc #result .grp{font-size:11pt!important;margin:10pt 0 4pt!important;break-after:avoid}
+ #sc #result .row{background:#f2f3f3!important;border:0!important}
+ #sc .next ol{font-size:9pt!important;gap:1pt!important}
+ #sc .next .nt{font-size:7.5pt!important;margin:4pt 0 2pt!important}
+ #sc .next .lk{font-size:8pt!important;margin-top:4pt!important}
+ #sc .next .lk a{color:#b8561a!important}
+ #sc #result .cmp{display:none!important}
+}

@@ -202,5 +202,9 @@ async function showStats(){
 
 function route(){if(location.hash==='#statistik'){showStats();return}$('stats').style.display='none';if(S.done)showResult();else{$('result').style.display='none';$('quiz').style.display='';render()}}
 addEventListener('hashchange',route);
+/* Drucken: Test kurz aus dem Theme herauslösen, damit dessen Druckregeln ihn nicht ausblenden */
+if(HOST){const platz=document.createComment('sc');
+ addEventListener('beforeprint',()=>{if(HOST.parentNode!==document.body){HOST.parentNode.insertBefore(platz,HOST);document.body.insertBefore(HOST,document.body.firstChild)}HOST.classList.add('sc-druckt');document.documentElement.classList.add('sc-druck')});
+ addEventListener('afterprint',()=>{document.documentElement.classList.remove('sc-druck');HOST.classList.remove('sc-druckt');if(platz.parentNode){platz.parentNode.insertBefore(HOST,platz);platz.remove()}});}
 route();
 })();

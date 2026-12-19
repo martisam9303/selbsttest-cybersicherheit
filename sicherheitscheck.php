@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Selbsttest zur Cybersicherheit
  * Description: Selbsttest zur Cybersicherheit «Wie sicher sind deine Daten?» mit Ampel, anonymer Statistik, Bericht per E-Mail und interner Auswertung. Einbinden mit dem Shortcode [sicherheitscheck].
- * Version: 1.5.1
+ * Version: 1.5.2
  * Author: Sam Marti
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SC_VERSION', '1.5.1' );
+define( 'SC_VERSION', '1.5.2' );
 define( 'SC_GITHUB', 'https://github.com/martisam9303/selbsttest-cybersicherheit/' );
 define( 'SC_FILE', __FILE__ );
 define( 'SC_DIR', plugin_dir_path( __FILE__ ) );
@@ -241,7 +241,7 @@ function sc_druck_stil() {
 	$fertig = true;
 	wp_register_style( 'sicherheitscheck-druck', false, array(), SC_VERSION );
 	wp_enqueue_style( 'sicherheitscheck-druck' );
-	wp_add_inline_style( 'sicherheitscheck-druck', '.sc-host{display:block}@media print{html.sc-druck body>*:not(.sc-host){display:none!important}html.sc-druck body{margin:0!important;padding:0!important;background:#fff!important}}' );
+	wp_add_inline_style( 'sicherheitscheck-druck', '.sc-host{display:block}@media print{html.sc-druck body>*:not(.sc-host){display:none!important}html.sc-druck .sc-host{display:block!important;visibility:visible!important;opacity:1!important;position:static!important;transform:none!important}html.sc-druck body{margin:0!important;padding:0!important;background:#fff!important}}' );
 }
 
 function sc_schrift_bereinigen( $s ) {

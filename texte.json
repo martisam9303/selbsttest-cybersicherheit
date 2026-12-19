@@ -1,6 +1,6 @@
 {
  "_hinweis": "Ausgangsfassung der Texte. Nach dem ersten Aktivieren bearbeitest du alles im WordPress-Backend unter Selbsttest > Fragen und Texte. Diese Datei wird nur noch gelesen, wenn du dort «Auf Standard zurücksetzen» wählst oder neue Standardtexte übernimmst.",
- "version": 1,
+ "version": 2,
  "text": {
   "kicker": "Selbsttest zur Cybersicherheit",
   "titel": "Wie sicher sind deine Daten?",
@@ -35,11 +35,11 @@
   "legendeAlle": "Durchschnitt aller Teilnehmenden",
   "angebotTag": "Gratis: Bericht und Checkliste",
   "angebotTitel": "Dein Ergebnis und die wichtigsten Massnahmen per E-Mail",
-  "angebotText": "Wähle, für welche Bereiche du eine Checkliste möchtest. Wir schicken dir dazu deinen Bericht mit der Ampel.",
+  "angebotText": "Die komplette Checkliste für alle Bereiche und deinen Bericht zum Ausdrucken bekommst du per E-Mail. Wähle, welche Bereiche dir am wichtigsten sind.",
   "wahlSchwach": "Grösster Handlungsbedarf",
   "wahlLeicht": "Am schnellsten selbst erledigt",
   "fehlerWahl": "Bitte wähle mindestens einen Bereich.",
-  "ampelHinweis": "Tippe auf einen Bereich, um zu sehen, wie die Bewertung zustande kommt.",
+  "ampelHinweis": "Bei jedem Bereich findest du die zwei wirksamsten nächsten Schritte und gute, unabhängige Anleitungen.",
   "details": "Details",
   "zuklappen": "Zuklappen",
   "deineAntwort": "Deine Antwort",
@@ -62,7 +62,7 @@
   "hilfeText": "Ich bin Sam Marti und betreue Websites und die IT-Sicherheit von KMU, Vereinen und Institutionen im Oberaargau. Wenn du nicht weisst, wo anfangen, oder einfach eine zweite Meinung willst: Ruf mich an oder schreib mir. Wir schauen dein Ergebnis zusammen an und finden die zwei, drei Schritte, die am meisten bringen.",
   "hilfeSchluss": "Ich freue mich, von dir zu hören.",
   "neu": "Test neu starten",
-  "statistikLink": "Gesamtstatistik ansehen",
+  "statistikLink": "Wie schneiden andere ab? Zur Statistik",
   "statTag": "Anonyme Statistik",
   "statTitel": "So sicher sind die Teilnehmenden",
   "statSchwach": "Am schwächsten: {bereich}",
@@ -108,7 +108,9 @@
   "berichtChecklisten": "Deine Checklisten",
   "berichtChecklistenHinweis": "Zum Abhaken, in deinem Tempo.",
   "berichtFehlt": "Dieser Bericht ist nicht mehr verfügbar. Berichte werden nach 12 Monaten gelöscht. Mach den Test einfach nochmals, er dauert nur ein paar Minuten.",
-  "berichtLink": "Deinen Bericht öffnen"
+  "berichtLink": "Deinen Bericht öffnen",
+  "schritteTitel": "Deine nächsten zwei Schritte",
+  "linksTitel": "Mehr dazu"
  },
  "bereiche": [
   {
@@ -119,12 +121,22 @@
    "schritt": "Richte einen Passwort-Manager ein und schalte für dein E-Mail-Konto die Zwei-Faktor-Anmeldung ein.",
    "lob": "Deine Konten sind gut geschützt.",
    "checkliste": [
-    "Passwort-Manager einrichten (z. B. Bitwarden) und das Master-Passwort auf Papier an einem sicheren Ort ablegen.",
-    "Zwei-Faktor-Anmeldung zuerst für E-Mail, E-Banking und Website-Zugänge einschalten.",
-    "Ersatzcodes ausdrucken und zum Master-Passwort legen.",
+    "Zwei-Faktor-Anmeldung für dein E-Mail-Konto einschalten, am besten mit einer Authenticator-App statt per SMS.",
+    "Einen Passwort-Manager einrichten (z. B. Bitwarden) und zuerst die Passwörter ersetzen, die du mehrfach verwendest.",
+    "Master-Passwort und Ersatzcodes auf Papier an einem sicheren Ort ablegen.",
+    "Zwei-Faktor-Anmeldung auch für E-Banking, Cloud und Website-Zugänge einschalten.",
     "Auf haveibeenpwned.com prüfen, ob deine E-Mail-Adresse in Datenlecks vorkommt.",
-    "Wiederverwendete Passwörter Schritt für Schritt ersetzen, die wichtigsten Konten zuerst.",
     "Keine gemeinsamen Logins: Jede Person bekommt ein eigenes Konto."
+   ],
+   "links": [
+    {
+     "titel": "BACS: Passwörter und Zugriffsschutz",
+     "url": "https://www.bacs.admin.ch/de/geraeteschutz"
+    },
+    {
+     "titel": "iBarry: Zwei-Faktor-Anmeldung einrichten",
+     "url": "https://www.ibarry.ch/de/sichere-geraete/sicheres-login/"
+    }
    ]
   },
   {
@@ -135,11 +147,20 @@
    "schritt": "Schalte automatische Updates auf allen Computern und Handys ein und plane Ersatz für Geräte, die keine Updates mehr bekommen.",
    "lob": "Deine Geräte sind auf dem neuesten Stand.",
    "checkliste": [
-    "Automatische Updates für System und Apps auf allen Computern einschalten.",
-    "Auf jedem Handy automatische Updates einschalten, auch auf privaten Handys, die geschäftlich genutzt werden.",
+    "Automatische Updates für System und Apps auf allen Computern und Handys einschalten.",
+    "Geräte ersetzen, die keine Sicherheitsupdates mehr bekommen, zum Beispiel ältere Windows-10-Computer oder alte Handys.",
     "Browser und Office-Programme automatisch aktualisieren lassen.",
-    "Geräte auflisten, die keine Sicherheitsupdates mehr bekommen (z. B. Windows 10), und Ersatz einplanen.",
     "Router, Drucker und NAS einmal im Quartal auf neue Firmware prüfen."
+   ],
+   "links": [
+    {
+     "titel": "S-U-P-E-R.ch: Mache regelmässige Updates!",
+     "url": "https://www.s-u-p-e-r.ch/de/mache-regelmaessige-updates/"
+    },
+    {
+     "titel": "BACS: Geräteschutz",
+     "url": "https://www.bacs.admin.ch/de/geraeteschutz"
+    }
    ]
   },
   {
@@ -150,11 +171,17 @@
    "schritt": "Richte eine automatische Sicherung ein, mit einer Kopie, die nicht ständig am Computer hängt.",
    "lob": "Deine Daten sind gut gesichert.",
    "checkliste": [
+    "Eine automatische Sicherung einrichten (Time Machine, Windows-Sicherung oder Cloud-Backup mit Versionsverlauf).",
+    "Regelmässig eine zweite Kopie auf eine externe Festplatte machen und sie danach wieder vom Computer trennen.",
     "Aufschreiben, welche Daten wichtig sind und wo sie liegen (Computer, Cloud, Server).",
-    "Automatische Sicherung einrichten (z. B. Time Machine, Windows-Dateiversionsverlauf oder ein Cloud-Backup).",
     "3-2-1-Regel: drei Kopien, auf zwei verschiedenen Medien, eine davon ausser Haus.",
-    "Eine Sicherung regelmässig vom Computer trennen, damit ein Erpressungstrojaner sie nicht erreicht.",
     "Zweimal im Jahr testen, ob sich eine Datei wiederherstellen lässt."
+   ],
+   "links": [
+    {
+     "titel": "BACS: Datensicherung",
+     "url": "https://www.bacs.admin.ch/de/datensicherung"
+    }
    ]
   },
   {
@@ -165,11 +192,21 @@
    "schritt": "Vereinbart die Regel: Bei Geld, Passwörtern oder Zeitdruck wird immer über eine bekannte Nummer zurückgerufen.",
    "lob": "Du erkennst Betrugsversuche gut.",
    "checkliste": [
-    "Rückruf-Regel einführen: Bei Geld, Passwörtern oder Eile selbst über eine bekannte Nummer zurückrufen.",
-    "Nie über einen Link in einer Nachricht einloggen, sondern selbst die App oder Website öffnen.",
+    "Rückruf-Regel: Bei Geld, Passwörtern oder Zeitdruck immer selbst über eine bekannte Nummer zurückrufen.",
+    "Nie über einen Link aus einer Nachricht einloggen, sondern die App öffnen oder die Adresse selbst eintippen.",
     "Neue Bankverbindungen von Lieferanten nie nur per E-Mail akzeptieren.",
     "Verdächtige Nachrichten beim Bundesamt für Cybersicherheit (BACS) melden.",
     "Alle im Team kurz schulen, auch zu gefälschten Anrufen und Stimmen mit KI."
+   ],
+   "links": [
+    {
+     "titel": "BACS: Phishing, Vishing, Smishing",
+     "url": "https://www.bacs.admin.ch/de/phishing-de"
+    },
+    {
+     "titel": "Verdächtige Links melden: antiphishing.ch",
+     "url": "https://www.antiphishing.ch"
+    }
    ]
   },
   {
@@ -180,11 +217,16 @@
    "schritt": "Aktiviere Sperre und Verschlüsselung auf allen Geräten und ändere die Standardpasswörter von Druckern und Kameras.",
    "lob": "Deine Geräte sind gut abgesichert.",
    "checkliste": [
-    "Sperre mit Code, Fingerabdruck oder Gesicht auf allen Computern und Handys.",
+    "Sperre mit Code oder Fingerabdruck sowie Ortung und Fernlöschung auf allen Handys und Laptops aktivieren.",
+    "Ab-Werk-Passwörter von Druckern, Kameras und anderen vernetzten Geräten ändern.",
     "Festplattenverschlüsselung einschalten (FileVault auf dem Mac, BitLocker auf Windows).",
-    "Ortung und Fernlöschung aktivieren («Wo ist?» bzw. «Mein Gerät finden»).",
-    "Ab-Werk-Passwörter von Druckern, Kameras und anderen Geräten ändern.",
     "Eine Liste aller Geräte führen, die mit dem Internet verbunden sind."
+   ],
+   "links": [
+    {
+     "titel": "BACS: Geräteschutz und Mobiltelefon",
+     "url": "https://www.bacs.admin.ch/de/geraeteschutz"
+    }
    ]
   },
   {
@@ -195,11 +237,17 @@
    "schritt": "Ändere das Passwort deines Routers und richte ein Gäste-WLAN ein.",
    "lob": "Dein Netzwerk ist gut eingerichtet.",
    "checkliste": [
-    "Admin-Passwort des Routers ändern (nicht das vom Aufkleber).",
-    "WLAN mit WPA2 oder WPA3 und einem langen Passwort schützen.",
-    "Gäste-WLAN für Besuch und smarte Geräte einrichten.",
+    "Admin-Passwort des Routers ändern und prüfen, ob das WLAN mit WPA2 oder WPA3 geschützt ist.",
+    "Ein Gäste-WLAN für Besuch und smarte Geräte einrichten.",
+    "Ein langes WLAN-Passwort verwenden, am besten 20 Zeichen oder mehr.",
     "Fernzugriff und WPS am Router ausschalten, wenn du sie nicht brauchst.",
     "Firmware des Routers aktuell halten."
+   ],
+   "links": [
+    {
+     "titel": "BACS: Netzwerk und WLAN zu Hause",
+     "url": "https://www.bacs.admin.ch/de/geraeteschutz"
+    }
    ]
   },
   {
@@ -210,12 +258,21 @@
    "schritt": "Sorge für regelmässige Updates und Backups deiner Website, am besten mit einem Wartungsvertrag.",
    "lob": "Deine Website wird gut gepflegt.",
    "checkliste": [
-    "Klären, wer für Updates und Backups der Website zuständig ist.",
-    "System, Plugins und Themes regelmässig aktualisieren.",
-    "Nicht verwendete Plugins und Themes löschen.",
+    "Updates für WordPress, Plugins und Themes zeitnah einspielen oder das fest mit jemandem vereinbaren.",
     "Zwei-Faktor-Anmeldung für alle Admin-Zugänge einschalten.",
+    "Nicht verwendete Plugins und Themes löschen.",
     "Automatische Backups einrichten, getrennt vom Webhosting gespeichert.",
     "Admin-Konten prüfen: nur Personen, die wirklich Zugriff brauchen."
+   ],
+   "links": [
+    {
+     "titel": "BACS: Massnahmen zum Schutz von CMS",
+     "url": "https://www.bacs.admin.ch/de/massnahmen-schutz-cms"
+    },
+    {
+     "titel": "BACS: Webseite gehackt – Was nun?",
+     "url": "https://www.bacs.admin.ch/de/webseitenbereinigung"
+    }
    ]
   },
   {
@@ -226,11 +283,30 @@
    "schritt": "Schreib einen einseitigen Notfallplan: Wen rufst du an, was trennst du vom Netz, und wo liegen die Sicherungen?",
    "lob": "Du weisst, was im Ernstfall zu tun ist.",
    "checkliste": [
-    "Einseitigen Notfallplan schreiben und ausgedruckt ablegen.",
-    "Wichtige Nummern notieren: IT-Betreuung, Bank, Polizei, Versicherung.",
-    "Festlegen: Betroffene Geräte vom Netz trennen, aber nicht ausschalten.",
+    "Die wichtigsten Nummern auf ein Blatt schreiben (IT-Betreuung, Bank, Polizei) und es ausgedruckt ablegen.",
+    "Festhalten: Betroffene Geräte sofort vom Netz trennen und Hilfe holen.",
     "Ersatzcodes und Notfall-Zugänge an einem sicheren Ort aufbewahren.",
+    "Einmal im Jahr kurz durchgehen, ob alle wissen, was im Notfall zu tun ist.",
     "Prüfen, ob eine Cyber-Versicherung sinnvoll ist."
+   ],
+   "links": [
+    {
+     "titel": "BACS: Gerät infiziert – Was nun?",
+     "url": "https://www.bacs.admin.ch/de/geraet-infiziert"
+    },
+    {
+     "titel": "BACS: Notfallkonzept mit Vorlage für KMU",
+     "url": "https://www.bacs.admin.ch/de/notfallkonzept",
+     "gruppen": [
+      "firma",
+      "verein",
+      "institution"
+     ]
+    },
+    {
+     "titel": "BACS: Cybervorfall melden",
+     "url": "https://www.report.ncsc.admin.ch/de/"
+    }
    ]
   }
  ],

@@ -193,7 +193,8 @@
 				<div class="sc-f"><label>Wie leicht selbst lösbar?</label><input type="number" min="1" max="20" data-n="${p}.leicht" value="${esc(b.leicht)}"><p class="description">1 = am leichtesten</p></div></div></div>
 				${feld(`${p}.schritt`, 'Erster Schritt (bei Rot und Gelb)', { zwei: false, lang: true })}
 				${feld(`${p}.lob`, 'Lob (bei Grün)', { zwei: false })}
-				<div class="sc-f"><label>Checkliste (ein Punkt pro Zeile)</label><textarea rows="6" data-cl="${i}">${esc((b.checkliste || []).join('\n'))}</textarea></div>
+				<div class="sc-f"><label>Checkliste (ein Punkt pro Zeile)</label><textarea rows="6" data-cl="${i}">${esc((b.checkliste || []).join('\n'))}</textarea><p class="description">Die ersten zwei Punkte erscheinen auf der Ergebnisseite als «nächste zwei Schritte». Die ganze Liste gibt es im Bericht.</p></div>
+				<div class="sc-f"><label>Links (einer pro Zeile: Titel | Adresse | Zielgruppen, optional)</label><textarea rows="4" data-ln="${i}" placeholder="BACS: Datensicherung | https://www.bacs.admin.ch/de/datensicherung">${esc((b.links || []).map((l) => [l.titel, l.url].concat(l.gruppen && l.gruppen.length ? [l.gruppen.join(', ')] : []).join(' | ')).join('\n'))}</textarea><p class="description">Erscheinen unter den Schritten und im Bericht. Zielgruppen leer lassen = für alle, sonst z. B. «firma, verein, institution». Höchstens 5 Links.</p></div>
 			</div></div>`;
 			})
 			.join('');
@@ -284,6 +285,14 @@
 			changed();
 		} else if (x.dataset.n) {
 			set(x.dataset.n, x.value === '' ? undefined : Number(x.value));
+			changed();
+		} else if (x.dataset.ln != null) {
+			D.bereiche[+x.dataset.ln].links = x.value.split('\n').map((z) => z.split('|').map((t) => t.trim())).filter((t) => t[0] || t[1]).map((t) => {
+				const l = { titel: t[0] || '', url: t[1] || '' };
+				const g = (t[2] || '').toLowerCase().split(/[,\s]+/).filter(Boolean);
+				if (g.length) l.gruppen = g;
+				return l;
+			});
 			changed();
 		} else if (x.dataset.cl != null) {
 			D.bereiche[+x.dataset.cl].checkliste = x.value.split('\n').map((s) => s.trim()).filter(Boolean);

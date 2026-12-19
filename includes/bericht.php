@@ -54,6 +54,13 @@ function sc_bericht_daten( $areas, $listen ) {
 	);
 }
 
+/** Links eines Bereichs, die zur Zielgruppe passen. */
+function sc_links_fuer( $bereich, $gruppe ) {
+	return array_values( array_filter( (array) ( $bereich['links'] ?? array() ), function ( $l ) use ( $gruppe ) {
+		return empty( $l['gruppen'] ) || ! $gruppe || in_array( $gruppe, (array) $l['gruppen'], true );
+	} ) );
+}
+
 /** «3 von 8 Bereichen sind grün» oder, wenn noch keiner grün ist, der stärkste Bereich. */
 function sc_gruen_satz( $m, $b ) {
 	if ( $b['gruen'] ) {
@@ -125,18 +132,23 @@ function sc_bericht_seite( $token ) {
 		<?php endif; ?>
 	</div>
 
-	<?php if ( $listen ) : ?>
+	<?php
+	// Alle Checklisten: zuerst die gewählten, dann die übrigen nach Handlungsbedarf (schwächste zuerst).
+	$alle_listen = array_values( array_unique( array_merge( $listen, array_keys( array_reverse( $b['liste'], true ) ) ) ) );
+	?>
 	<h2><?php echo esc_html( $t['berichtChecklisten'] ?? '' ); ?></h2>
 	<p class="small"><?php echo esc_html( $t['berichtChecklistenHinweis'] ?? '' ); ?></p>
 	<div class="b-listen">
-		<?php foreach ( $listen as $id ) : $x = sc_bereich( $id ); if ( ! $x ) { continue; } ?>
+		<?php foreach ( $alle_listen as $id ) : $x = sc_bereich( $id ); if ( ! $x || empty( $x['checkliste'] ) ) { continue; } $lk = sc_links_fuer( $x, $k['gruppe'] ?? '' ); $p = $b['liste'][ $id ]['p'] ?? null; ?>
 		<div class="card b-liste">
-			<h3><?php echo esc_html( $x['name'] ); ?></h3>
+			<h3><?php if ( null !== $p ) : ?><span class="dot <?php echo esc_attr( sc_ampel( $p ) ); ?>"></span><?php endif; ?><?php echo esc_html( $x['name'] ); ?></h3>
 			<ul><?php foreach ( (array) $x['checkliste'] as $punkt ) : ?><li><label><input type="checkbox"> <span><?php echo esc_html( $punkt ); ?></span></label></li><?php endforeach; ?></ul>
+			<?php if ( $lk ) : ?><p class="b-links"><?php echo esc_html( $t['linksTitel'] ?? 'Mehr dazu' ); ?>: <?php echo implode( ' · ', array_map( function ( $l ) {
+				return '<a href="' . esc_url( $l['url'] ) . '" target="_blank" rel="noopener">' . esc_html( $l['titel'] ) . '</a><span class="b-url"> (' . esc_html( preg_replace( '#^https?://(www\.)?#', '', rtrim( $l['url'], '/' ) ) ) . ')</span>';
+			}, $lk ) ); // phpcs:ignore -- escaped ?></p><?php endif; ?>
 		</div>
 		<?php endforeach; ?>
 	</div>
-	<?php endif; ?>
 
 	<h2><?php echo esc_html( $t['berichtAlleBereiche'] ?? '' ); ?></h2>
 	<div class="rows">

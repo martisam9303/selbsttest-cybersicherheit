@@ -109,18 +109,10 @@ $('qcard').addEventListener('click',e=>{
 $('qcard').addEventListener('input',e=>{if(e.target.id!=='rg')return;const q=active()[S.i],o=opts(q);const k=o.length-1-+e.target.value;S.a[q.id]=o[k].id;$('sl').textContent=tx(o[k].text);e.target.setAttribute('aria-valuetext',tx(o[k].text))});
 
 /* ---------- Auswertung: Antworten in Worten ---------- */
-function ansText(q,v){
- if(v==null||v==='skip')return TEXT.uebersprungen;
- const o=opts(q);
- if(q.typ==='skala')return v+' von 5';
- if(q.typ==='mehrfach')return v.includes(KEINE)?tx(q.keine):v.map(id=>tx(byId(o,id)?.text)).filter(Boolean).join(', ');
- if(q.typ==='matrix'){const C=colsOf(q);return rowsOf(q).map(r=>tx(r.text)+': '+(v[r.id]!=null?tx(byId(C,v[r.id])?.text):'–')).join(' · ')}
- return tx(byId(o,v)?.text);
-}
-function better(q){if(tx(q.tipp))return tx(q.tipp);const o=opts(q);const b=o.find(a=>a.punkte===1);return b?tx(b.text):''}
-function details(b){
- return active().filter(q=>q.bereich===b.id&&!q.ohnePunkte).map(q=>{const v=S.a[q.id],s=qscore(q,v),bt=s!=null&&s<.75?better(q):'';
-  return `<div><b>${esc(tx(q.frage))}</b><span class="ans">${esc(TEXT.deineAntwort)}: ${esc(ansText(q,v))}${s!=null?` · ${esc(TEXT.punkte)}: ${Math.round(s*100)} von 100`:''}</span>${bt?`<br><span class="bet">${esc(TEXT.besser)}: ${esc(bt)}</span>`:''}</div>`}).join('');
+function linksFuer(b){return (b.links||[]).filter(l=>!l.gruppen||!l.gruppen.length||!grp()||l.gruppen.includes(grp()))}
+function hilfeBlock(b){
+ const st=(b.checkliste||[]).slice(0,2),lk=linksFuer(b);
+ return `<div class="next">${st.length?`<p class="nt">${esc(TEXT.schritteTitel||'Deine nächsten zwei Schritte')}</p><ol>${st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${lk.length?`<p class="lk"><span>${esc(TEXT.linksTitel||'Mehr dazu')}:</span> ${lk.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.titel)} ↗</a>`).join('')}</p>`:''}</div>`;
 }
 
 /* ---------- Ergebnis ---------- */
@@ -144,12 +136,12 @@ async function showResult(){
  const positiv=gruen.length?fill(M.gruenAnteil||'',{g:gruen.length,n:ar.length}):(M.gruenKeiner||'');
  const groups=['g','y','r'].map(l=>[l,desc.filter(b=>lamp(r.areas[b.id])===l)]).filter(g=>g[1].length);
  const km=K.mail?`<a href="mailto:${esc(K.mail)}">${esc(K.mail)}</a>`:'';
- R.innerHTML=`<div class="top">${ring(r.total)}<div><span class="tag">${esc(TEXT.ergebnisTag)}</span><h2 class="h1">${esc(TEXT.urteil[lamp(r.total)])}</h2>${positiv?`<p><strong>${esc(positiv)}</strong></p>`:''}<p>${esc(fill(TEXT.schwachUndLeicht,{schwach:worst.name,leicht:easy.name}))}</p><p class="small" id="cmpTxt"></p></div></div>
+ R.innerHTML=`<div class="top">${ring(r.total)}<div><span class="tag">${esc(TEXT.ergebnisTag)}</span><h2 class="h1">${esc(TEXT.urteil[lamp(r.total)])}</h2>${positiv?`<p><strong>${esc(positiv)}</strong></p>`:''}<p>${esc(fill(TEXT.schwachUndLeicht,{schwach:worst.name,leicht:easy.name}))}</p><p class="small" id="cmpTxt"></p><p class="stl"><a class="btn ghost" href="#statistik">${esc(TEXT.statistikLink)} →</a></p></div></div>
  <h2>${esc(TEXT.ampelTitel)}</h2><p class="hint">${esc(TEXT.ampelHinweis)}</p><div class="legend" id="lg" hidden><span><i></i>${esc(TEXT.legendeDu)}</span><span><i class="a"></i>${esc(TEXT.legendeAlle)}</span></div>
- ${groups.map(([l,list])=>`<h3 class="grp"><span class="dot ${l}"></span>${esc(TEXT.ampel[l])}</h3><div class="rows">${list.map(b=>{const p=r.areas[b.id];return `<details class="row"><summary><div class="dot ${l}"></div><div><h3>${esc(b.name)}</h3><p>${esc(l==='g'?b.lob:b.schritt)}</p><div class="cmp"><b style="width:${p}%"></b><u data-a="${b.id}" hidden></u></div><span class="chev"><span class="z">${esc(TEXT.details)} ▾</span><span class="o">${esc(TEXT.zuklappen)} ▴</span></span></div><div class="pts">${p}</div></summary><div class="det">${details(b)}</div></details>`}).join('')}</div>`).join('')}
+ ${groups.map(([l,list])=>`<h3 class="grp"><span class="dot ${l}"></span>${esc(TEXT.ampel[l])}</h3><div class="rows">${list.map(b=>{const p=r.areas[b.id];return `<div class="row"><div class="dot ${l}"></div><div><h3>${esc(b.name)}</h3>${l==='g'?`<p>${esc(b.lob)}</p>`:hilfeBlock(b)}<div class="cmp"><b style="width:${p}%"></b><u data-a="${b.id}" hidden></u></div></div><div class="pts">${p}</div></div>`}).join('')}</div>`).join('')}
  <div class="two"><div class="card" id="offer"></div>
   </div><div style="margin-top:24px">${CFG.hilfe||''}</div>
- <div class="nav"><button class="btn ghost" id="again">${esc(TEXT.neu)}</button><a class="btn ghost" href="#statistik">${esc(TEXT.statistikLink)}</a></div>`;
+ <div class="nav"><button class="btn ghost" id="again">${esc(TEXT.neu)}</button></div>`;
  renderOffer();
  SC.scrollIntoView?.({block:'start'});
  const g=await SPEICHER.statistik();const ct=$('cmpTxt');if(!ct)return;

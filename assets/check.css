@@ -286,6 +286,18 @@
 #sc .cmp{height:4px;margin-top:8px}
 #sc .det{margin-left:0}
 #sc .chev{font-size:12px}
+/* Nächste Schritte und Links (ab 1.4) */
+#sc .next{margin-top:6px}
+#sc .next .nt{font-size:12px!important;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--sc-text-leise);margin:8px 0 4px!important}
+#sc .next ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14.5px;line-height:1.45;color:var(--sc-text)}
+#sc .next ol li::marker{color:var(--sc-akzent);font-weight:800}
+#sc .next .lk{margin:10px 0 0!important;font-size:13.5px!important;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+#sc .next .lk span{color:var(--sc-text-leise)}
+#sc .next .lk a{color:var(--sc-text);font-weight:700;text-decoration:underline;text-decoration-color:var(--sc-akzent);text-underline-offset:3px}
+#sc .next .lk a:hover{color:var(--sc-akzent)}
+#sc .stl{margin:12px 0 0}
+#sc .stl .btn{min-height:40px;padding:6px 18px;font-size:14px;border-color:var(--sc-akzent);color:var(--sc-text)}
+#sc .stl .btn:hover{background:var(--sc-akzent);color:var(--sc-akzent-text)}
 #sc .hint{font-size:13px}
 #sc .two{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:24px}
 #sc .pick .opt{min-height:40px}
@@ -340,3 +352,10 @@
 #sc .link{font-size:12.5px;padding:6px 2px;min-height:36px;white-space:nowrap}
 #sc .ring{max-width:120px}
 }
+
+/* Bericht: Links in den Checklisten (1.4) */
+#sc .b-liste h3 .dot{display:inline-block;width:12px;height:12px;margin:0 8px 0 0;vertical-align:baseline}
+#sc .b-links{font-size:13px;color:var(--sc-text-leise);margin:8px 0 0}
+#sc .b-links a{color:var(--sc-text);font-weight:600}
+#sc .b-url{display:none}
+@media print{#sc .b-url{display:inline}#sc .b-links{font-size:7.5pt!important;margin-top:3pt!important}#sc .b-links a{text-decoration:none}}

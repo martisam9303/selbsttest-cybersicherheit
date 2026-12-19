@@ -96,6 +96,29 @@ function sc_texte_ergaenzen( $d ) {
 			$d['text'][ $a ][ $b ] = $std['text'][ $a ][ $b ];
 		}
 	}
+	// Version 1.4: alte, unveränderte Standardtexte und Checklisten durch die neuen ersetzen, Links ergänzen.
+	$alt14 = json_decode( (string) @file_get_contents( SC_DIR . 'includes/alte-standards.json' ), true ) ?: array();
+	foreach ( (array) ( $alt14['text'] ?? array() ) as $k => $v ) {
+		if ( isset( $d['text'][ $k ], $std['text'][ $k ] ) && $d['text'][ $k ] === $v ) {
+			$d['text'][ $k ] = $std['text'][ $k ];
+		}
+	}
+	$std_b = array();
+	foreach ( (array) ( $std['bereiche'] ?? array() ) as $b ) {
+		$std_b[ $b['id'] ] = $b;
+	}
+	foreach ( (array) ( $d['bereiche'] ?? array() ) as $i => $b ) {
+		$id = $b['id'] ?? '';
+		if ( ! isset( $std_b[ $id ] ) ) {
+			continue;
+		}
+		if ( ! isset( $b['links'] ) ) {
+			$d['bereiche'][ $i ]['links'] = $std_b[ $id ]['links'] ?? array();
+		}
+		if ( isset( $alt14['checklisten'][ $id ] ) && ( $b['checkliste'] ?? null ) === $alt14['checklisten'][ $id ] ) {
+			$d['bereiche'][ $i ]['checkliste'] = $std_b[ $id ]['checkliste'];
+		}
+	}
 	foreach ( $std['text'] as $k => $v ) {
 		if ( ! isset( $d['text'][ $k ] ) ) {
 			$d['text'][ $k ] = $v;
@@ -104,6 +127,36 @@ function sc_texte_ergaenzen( $d ) {
 		}
 	}
 	return $d;
+}
+
+/** Links eines Bereichs: Titel, https-Adresse, optional Zielgruppen. */
+function sc_links_pruefen( $links, $name, &$f ) {
+	$out = array();
+	foreach ( (array) $links as $l ) {
+		if ( ! is_array( $l ) ) {
+			continue;
+		}
+		$titel = trim( wp_kses( (string) ( $l['titel'] ?? '' ), array() ) );
+		$url   = trim( (string) ( $l['url'] ?? '' ) );
+		if ( '' === $titel && '' === $url ) {
+			continue;
+		}
+		if ( '' === $titel || ! preg_match( '#^https?://[^\s<>"]+$#i', $url ) || esc_url_raw( $url, array( 'http', 'https' ) ) !== $url ) {
+			$f[] = 'Im Bereich «' . $name . '» hat ein Link keinen Titel oder keine gültige Adresse (sie muss mit https:// beginnen).';
+			continue;
+		}
+		$x = array( 'titel' => $titel, 'url' => $url );
+		$unbekannt = array_diff( (array) ( $l['gruppen'] ?? array() ), SC_GRUPPEN );
+		if ( $unbekannt ) {
+			$f[] = 'Im Bereich «' . $name . '» nennt der Link «' . $titel . '» eine unbekannte Zielgruppe: ' . implode( ', ', array_map( 'sanitize_text_field', $unbekannt ) ) . '. Möglich sind: ' . implode( ', ', SC_GRUPPEN ) . '.';
+		}
+		$g = array_values( array_intersect( SC_GRUPPEN, (array) ( $l['gruppen'] ?? array() ) ) );
+		if ( $g && count( $g ) < count( SC_GRUPPEN ) ) {
+			$x['gruppen'] = $g;
+		}
+		$out[] = $x;
+	}
+	return array_slice( $out, 0, 5 );
 }
 
 function sc_texte_speichern( $neu, $notiz = '' ) {
@@ -243,6 +296,7 @@ function sc_texte_pruefen( $d ) {
 			'checkliste' => array_values( array_filter( array_map( function ( $x ) {
 				return trim( wp_kses( (string) $x, array() ) );
 			}, (array) ( $b['checkliste'] ?? array() ) ) ) ),
+			'links'      => sc_links_pruefen( $b['links'] ?? array(), $b['name'] ?? $b['id'], $f ),
 		);
 	}
 	if ( ! $out['bereiche'] ) {

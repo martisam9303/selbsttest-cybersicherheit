@@ -1,0 +1,67 @@
+{
+ "checklisten": {
+  "pw": [
+   "Passwort-Manager einrichten (z. B. Bitwarden) und das Master-Passwort auf Papier an einem sicheren Ort ablegen.",
+   "Zwei-Faktor-Anmeldung zuerst für E-Mail, E-Banking und Website-Zugänge einschalten.",
+   "Ersatzcodes ausdrucken und zum Master-Passwort legen.",
+   "Auf haveibeenpwned.com prüfen, ob deine E-Mail-Adresse in Datenlecks vorkommt.",
+   "Wiederverwendete Passwörter Schritt für Schritt ersetzen, die wichtigsten Konten zuerst.",
+   "Keine gemeinsamen Logins: Jede Person bekommt ein eigenes Konto."
+  ],
+  "upd": [
+   "Automatische Updates für System und Apps auf allen Computern einschalten.",
+   "Auf jedem Handy automatische Updates einschalten, auch auf privaten Handys, die geschäftlich genutzt werden.",
+   "Browser und Office-Programme automatisch aktualisieren lassen.",
+   "Geräte auflisten, die keine Sicherheitsupdates mehr bekommen (z. B. Windows 10), und Ersatz einplanen.",
+   "Router, Drucker und NAS einmal im Quartal auf neue Firmware prüfen."
+  ],
+  "bak": [
+   "Aufschreiben, welche Daten wichtig sind und wo sie liegen (Computer, Cloud, Server).",
+   "Automatische Sicherung einrichten (z. B. Time Machine, Windows-Dateiversionsverlauf oder ein Cloud-Backup).",
+   "3-2-1-Regel: drei Kopien, auf zwei verschiedenen Medien, eine davon ausser Haus.",
+   "Eine Sicherung regelmässig vom Computer trennen, damit ein Erpressungstrojaner sie nicht erreicht.",
+   "Zweimal im Jahr testen, ob sich eine Datei wiederherstellen lässt."
+  ],
+  "mail": [
+   "Rückruf-Regel einführen: Bei Geld, Passwörtern oder Eile selbst über eine bekannte Nummer zurückrufen.",
+   "Nie über einen Link in einer Nachricht einloggen, sondern selbst die App oder Website öffnen.",
+   "Neue Bankverbindungen von Lieferanten nie nur per E-Mail akzeptieren.",
+   "Verdächtige Nachrichten beim Bundesamt für Cybersicherheit (BACS) melden.",
+   "Alle im Team kurz schulen, auch zu gefälschten Anrufen und Stimmen mit KI."
+  ],
+  "ger": [
+   "Sperre mit Code, Fingerabdruck oder Gesicht auf allen Computern und Handys.",
+   "Festplattenverschlüsselung einschalten (FileVault auf dem Mac, BitLocker auf Windows).",
+   "Ortung und Fernlöschung aktivieren («Wo ist?» bzw. «Mein Gerät finden»).",
+   "Ab-Werk-Passwörter von Druckern, Kameras und anderen Geräten ändern.",
+   "Eine Liste aller Geräte führen, die mit dem Internet verbunden sind."
+  ],
+  "net": [
+   "Admin-Passwort des Routers ändern (nicht das vom Aufkleber).",
+   "WLAN mit WPA2 oder WPA3 und einem langen Passwort schützen.",
+   "Gäste-WLAN für Besuch und smarte Geräte einrichten.",
+   "Fernzugriff und WPS am Router ausschalten, wenn du sie nicht brauchst.",
+   "Firmware des Routers aktuell halten."
+  ],
+  "web": [
+   "Klären, wer für Updates und Backups der Website zuständig ist.",
+   "System, Plugins und Themes regelmässig aktualisieren.",
+   "Nicht verwendete Plugins und Themes löschen.",
+   "Zwei-Faktor-Anmeldung für alle Admin-Zugänge einschalten.",
+   "Automatische Backups einrichten, getrennt vom Webhosting gespeichert.",
+   "Admin-Konten prüfen: nur Personen, die wirklich Zugriff brauchen."
+  ],
+  "not": [
+   "Einseitigen Notfallplan schreiben und ausgedruckt ablegen.",
+   "Wichtige Nummern notieren: IT-Betreuung, Bank, Polizei, Versicherung.",
+   "Festlegen: Betroffene Geräte vom Netz trennen, aber nicht ausschalten.",
+   "Ersatzcodes und Notfall-Zugänge an einem sicheren Ort aufbewahren.",
+   "Prüfen, ob eine Cyber-Versicherung sinnvoll ist."
+  ]
+ },
+ "text": {
+  "angebotText": "Wähle, für welche Bereiche du eine Checkliste möchtest. Wir schicken dir dazu deinen Bericht mit der Ampel.",
+  "ampelHinweis": "Tippe auf einen Bereich, um zu sehen, wie die Bewertung zustande kommt.",
+  "statistikLink": "Gesamtstatistik ansehen"
+ }
+}

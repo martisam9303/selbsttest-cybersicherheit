@@ -356,9 +356,10 @@
 /* Bericht: Links in den Checklisten (1.4) */
 #sc .b-liste h3 .dot{display:inline-block;width:12px;height:12px;margin:0 8px 0 0;vertical-align:baseline}
 #sc .b-links{font-size:13px;color:var(--sc-text-leise);margin:8px 0 0}
-#sc .b-links a{color:var(--sc-text);font-weight:600}
+#sc .b-links a{color:var(--sc-text);font-weight:600;text-decoration:underline;text-decoration-color:var(--sc-akzent);text-underline-offset:2px}
+#sc .b-links a:hover{color:var(--sc-akzent)}
 #sc .b-url{display:none}
-@media print{#sc .b-url{display:inline}#sc .b-links{font-size:7.5pt!important;margin-top:3pt!important}#sc .b-links a{text-decoration:none}}
+@media print{#sc .b-url{display:inline}#sc .b-links{font-size:7.5pt!important;margin-top:3pt!important}#sc .b-links a{color:#b8561a!important;text-decoration:underline!important}}
 
 /* Auswahl aller Bereiche und gespeicherte Haken (1.5) */
 #sc .pick{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:6px}
